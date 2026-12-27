@@ -306,20 +306,15 @@ html[data-theme=dark] .hl h1 span,html[data-theme=dark] h3.gold{color:var(--gold
 html[data-theme=dark] .o1{--oc:#8be3b0}html[data-theme=dark] .o2{--oc:#7fd9a4}html[data-theme=dark] .o3{--oc:#ff9a90}html[data-theme=dark] .o4{--oc:#f2c85b}
 html[data-theme=dark] .org em,html[data-theme=dark] .org h3{color:var(--oc,var(--g))}
 
-/* ===== v8: gallery slider ===== */
-#gal{display:flex;grid-template-columns:none;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:min(720px,100%);margin:0 auto 4px;border-radius:18px;border:1px solid var(--bd);background:var(--card);box-shadow:0 6px 22px #0b5d3b1f}
-#gal::-webkit-scrollbar{display:none}
-#gal:empty{display:none}
-#gal>figure{flex:0 0 100%;min-width:100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--card)}
-#gal>figure img{width:100%;aspect-ratio:16/10;max-height:min(52vh,460px);object-fit:contain;background:var(--card)}
-#gal>figure figcaption{text-align:center;padding:10px 14px}
-#gctl{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto 0}
-#gctl[hidden]{display:none}
-#gctl>button{width:42px;height:42px;border-radius:50%;border:2px solid var(--g);background:var(--card);color:var(--g);font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px}
-#gctl>button:hover{background:var(--g);color:#fff}
-#gctl .gd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:60vw}
-#gctl .gd button{width:11px;height:11px;border-radius:6px;border:0;background:var(--bd);cursor:pointer;padding:0;transition:width .2s,background .2s}
-#gctl .gd button.on{width:28px;background:var(--gold)}
+/* ===== v8: home photo slider controls ===== */
+.slw{min-width:0}
+#slc{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto 0}
+#slc[hidden]{display:none}
+#slc>button{width:42px;height:42px;border-radius:50%;border:2px solid var(--g);background:var(--card);color:var(--g);font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px}
+#slc>button:hover{background:var(--g);color:#fff}
+#slc .gd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+#slc .gd button{width:11px;height:11px;border-radius:6px;border:0;background:var(--bd);cursor:pointer;padding:0;transition:width .2s,background .2s}
+#slc .gd button.on{width:28px;background:var(--gold)}
 
 </style><script>try{var t=localStorage.getItem("vg_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script><script src="backend.js"></script></head><body>
 <nav>
@@ -344,7 +339,7 @@ html[data-theme=dark] .org em,html[data-theme=dark] .org h3{color:var(--oc,var(-
         <p class="lead">To be a trusted Bangladeshi group of enterprises reaching the world, where every venture carries honesty, and every partnership grows with the dawn.</p>
         <p><a class="btn" href="#about">About Vor Global</a> <a class="btn ghost" href="#contact">Contact us</a></p>
       </div>
-      <div id="sl" role="img" aria-label="Vor Global"></div>
+      <div class="slw"><div id="sl" role="img" aria-label="Vor Global"></div><div id="slc" hidden></div></div>
     </div>
     <div class="orgs">
       <a class="org o1" href="#real-estate"><i><img class="vl" src="logo.png" alt="Vor logo"></i><h3>Vor Real Estate Development Ltd.</h3><small>ভোর রিয়েল এস্টেট ডেভেলপমেন্ট লিমিটেড</small><p>Flats, buildings and land, designed, developed and cared for.</p><em>Explore →</em></a>
@@ -697,30 +692,30 @@ sub('staff','s',a=>{rawS=a;mix()});sub('prof','p',a=>{profs=Object.fromEntries(a
     });
   }
 
-  // Gallery slider: auto-advances every 2.5 s, arrows and dots below the picture for manual browsing
+  // Home photo slider: auto-advances every 2.5 s; arrows and dots below the picture for manual browsing
   (function () {
-    var g = document.getElementById('gal'), after = document.getElementById('galempty'); if (!g || !after) return;
-    var ctl = document.createElement('div'); ctl.id = 'gctl'; ctl.hidden = true;
+    var s = document.getElementById('sl'), c = document.getElementById('slc'); if (!s || !c) return;
     var prev = document.createElement('button'), next = document.createElement('button'), dots = document.createElement('div');
     prev.type = next.type = 'button'; prev.textContent = '‹'; next.textContent = '›'; prev.setAttribute('aria-label', 'Previous picture'); next.setAttribute('aria-label', 'Next picture'); dots.className = 'gd';
-    ctl.appendChild(prev); ctl.appendChild(dots); ctl.appendChild(next); after.parentNode.insertBefore(ctl, after.nextSibling);
-    var idx = 0, timer = 0, paused = false, count = 0;
-    function items() { return [].filter.call(g.children, function (f) { return f.style.display !== 'none'; }); }
-    function w() { return g.clientWidth || 1; }
-    function mark() { [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === idx); }); }
-    function show(i, instant) { var n = items().length; if (!n) return; idx = (i + n) % n; g.scrollTo({ left: idx * w(), behavior: instant ? 'auto' : 'smooth' }); mark(); }
+    c.appendChild(prev); c.appendChild(dots); c.appendChild(next);
+    var idx = 0, timer = 0, paused = false, count = 0, sig = '';
+    function imgs() { return [].slice.call(s.querySelectorAll('img')); }
+    function mark() { imgs().forEach(function (m, i) { m.classList.toggle('on', i === idx); }); [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === idx); }); }
+    function show(i) { var n = imgs().length; if (!n) return; idx = (i + n) % n; mark(); }
     function build() {
-      var n = items().length; if (n === count) return; count = n; dots.innerHTML = ''; ctl.hidden = n < 2; if (idx >= n) idx = 0;
-      for (var i = 0; i < n; i++) (function (k) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Picture ' + (k + 1)); d.onclick = function () { show(k); restart(); }; dots.appendChild(d); })(i);
+      var l = imgs(), k = l.map(function (m) { return m.getAttribute('src'); }).join('|'); if (k === sig) return; sig = k;
+      var n = l.length; c.hidden = n < 2; if (idx >= n) idx = 0;
+      if (n !== count) { count = n; dots.innerHTML = ''; for (var i = 0; i < n; i++) (function (j) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Picture ' + (j + 1)); d.onclick = function () { show(j); restart(); }; dots.appendChild(d); })(i); }
       mark();
     }
     function restart() { clearInterval(timer); timer = setInterval(function () { if (!paused && !document.hidden && count > 1) show(idx + 1); }, 2500); }
     prev.onclick = function () { show(idx - 1); restart(); }; next.onclick = function () { show(idx + 1); restart(); };
-    ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { g.addEventListener(e, function () { paused = true; }, { passive: true }); });
-    ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { g.addEventListener(e, function () { paused = false; restart(); }, { passive: true }); });
-    var st; g.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(function () { var n = items().length; if (!n) return; idx = Math.max(0, Math.min(n - 1, Math.round(g.scrollLeft / w()))); mark(); }, 80); }, { passive: true });
-    window.addEventListener('resize', function () { show(idx, true); });
-    new MutationObserver(build).observe(g, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    var w = s.parentNode;
+    ['mouseenter', 'touchstart'].forEach(function (e) { w.addEventListener(e, function () { paused = true; }, { passive: true }); });
+    ['mouseleave', 'touchend'].forEach(function (e) { w.addEventListener(e, function () { paused = false; restart(); }, { passive: true }); });
+    var x0 = null; s.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    s.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(idx + (dx < 0 ? 1 : -1)); restart(); } }, { passive: true });
+    new MutationObserver(build).observe(s, { childList: true });
     build(); restart();
   })();
 
