@@ -2,7 +2,7 @@
 
 Group website for **Vor Global** (ভোর গ্লোবাল) with its four enterprises:
 Vor Real Estate Development Ltd., Vor Global Trading, Vor Homeo and Vor Foundation.
-Pages slide side by side (left to right) and work on mobile, tablet, laptop, desktop and wide screens.
+Pages are stacked from top to bottom (the menu scrolls to each page) and work on mobile, tablet, laptop, desktop and wide screens.
 The **Team Portal** (tasks, staff IDs, password management, reports) is the same as on the Obelisk Group website.
 
 ## Files
@@ -19,6 +19,9 @@ The **Team Portal** (tasks, staff IDs, password management, reports) is the same
 3. **Database:** in the Vercel project open **Storage → Create Database → Upstash Redis** (free plan is enough) and **connect it to this project**. This adds the `KV_REST_API_URL` and `KV_REST_API_TOKEN` variables automatically.
 4. **Admin password:** *Settings → Environment Variables* → add `ADMIN_PASSWORD` with a strong password only you know.
 5. **Redeploy** the project (Deployments → ⋯ → Redeploy) so the variables take effect.
+
+## If you see “Central database unavailable: Storage is not connected in Vercel yet”
+The Upstash Redis database is not connected to the project (step 3) or the project was not redeployed afterwards (step 5). Connect it, then redeploy.
 
 ## First use
 - Open the site → **Team Portal** → user name `admin` and your `ADMIN_PASSWORD`.

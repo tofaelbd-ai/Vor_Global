@@ -210,20 +210,30 @@ th{background:#2ea66a2e!important}
 @media(max-width:900px){.grid.c3,.grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid.c3,.grid.c4{grid-template-columns:1fr}}
 .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}.cta .card.mv{flex:1 1 320px;margin:0}.cta .chips{flex:1 1 320px;margin:0}.cta .btn{flex:0 0 auto}
 .card.mv{padding:12px 18px}
-/* keep every page inside one screen on common laptops */
-@media(min-width:861px) and (max-height:820px){
- .pg{padding-top:14px;padding-bottom:12px}h2{font-size:clamp(22px,2.6vw,32px);margin-bottom:.4em}
- .card{padding:14px 16px}.lead{margin-bottom:10px;font-size:clamp(14px,1.2vw,17px)}.grid{margin:10px 0;gap:12px}
- .org-pg .oh{margin-bottom:6px}.org-pg .oh i{width:48px;height:48px}.org-pg .oh i svg{width:26px;height:26px}
- .top{margin-bottom:14px}.hl h1{font-size:clamp(38px,5.2vw,72px)}.hl .tag{margin-bottom:8px}.eyebrow{margin-bottom:6px}
- #sl{aspect-ratio:auto;height:clamp(200px,38vh,320px)}.org{padding:12px 14px 10px}.org i{width:38px;height:38px;margin-bottom:4px}.org p{margin:4px 0 6px;font-size:13.5px}
- .card.v{padding:12px 10px}.sh{margin:10px 0 6px}
-}
 @media(max-width:860px){#sl{aspect-ratio:auto;height:22vh;max-height:200px;min-height:130px}}
 .orgs{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.orgs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.orgs{grid-template-columns:1fr}}
 @media(min-width:1800px){.wrap{max-width:1640px}.wrap.wide{max-width:min(2200px,100%)}}
 #gal{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+
+/* ===== logo in every organisation card / header ===== */
+.org i,.oh i{background:#fff;border:2px solid var(--oc,var(--g));box-shadow:0 2px 8px #0b5d3b1f}
+.org i img,.oh i img{width:78%;height:78%;object-fit:contain}
+.org i{width:54px;height:54px;border-radius:16px}.org-pg .oh i{width:72px;height:72px;border-radius:20px}
+/* ===== VERTICAL LAYOUT: pages stacked top to bottom ===== */
+html,body{height:auto;overflow:visible}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{display:block;min-height:100dvh}
+nav{position:sticky;top:0;z-index:30}
+#track{display:block;height:auto;overflow:visible;scroll-snap-type:none;scroll-behavior:auto;background:none}
+.pg{display:block;flex:none;width:auto;min-width:0;height:auto;overflow:visible;scroll-snap-align:none;padding:clamp(40px,6vw,88px) clamp(14px,4vw,72px)}
+.pg:nth-child(even){background:linear-gradient(180deg,#f3fbf5,#fff)}.pg:nth-child(odd){background:#fff}
+#home{min-height:calc(100dvh - 58px);display:flex;align-items:center}
+#home .wrap{margin:auto}
+#track>#portal{background:linear-gradient(135deg,#e8f6ed,#ffffff 55%,#f1faf4);min-height:calc(100dvh - 58px)}
+.pg h2{scroll-margin-top:70px}
+footer{height:auto;min-height:44px;padding:14px clamp(10px,2vw,28px);position:static}
+footer .cp{white-space:normal}
+@media(max-width:700px){footer .cp{display:block;text-align:center;flex:1 1 100%}footer .cp.r{display:none}}
 
 </style><script src="backend.js"></script></head><body>
 <nav>
@@ -250,10 +260,10 @@ th{background:#2ea66a2e!important}
       <div id="sl" role="img" aria-label="Vor Global"></div>
     </div>
     <div class="orgs">
-      <a class="org o1" href="#real-estate"><i><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></i><h3>Vor Real Estate Development Ltd.</h3><small>ভোর রিয়েল এস্টেট ডেভেলপমেন্ট লিমিটেড</small><p>Flats, buildings and land, designed, developed and cared for.</p><em>Explore →</em></a>
-      <a class="org o2" href="#trading"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><h3>Vor Global Trading</h3><small>ভোর গ্লোবাল ট্রেডিং</small><p>Agro and essential goods and industrial bulk items, traded with honesty.</p><em>Explore →</em></a>
-      <a class="org o3" href="#homeo"><i><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-5 6-8 10-10"/></svg></i><h3>Vor Homeo</h3><small>ভোর হোমিও</small><p>Rooted in nature, restoring wellness. Homeopathic consultation in Dhaka.</p><em>Explore →</em></a>
-      <a class="org o4" href="#foundation"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></i><h3>Vor Foundation</h3><small>ভোর ফাউন্ডেশন</small><p>Standing with the distressed, orphans and communities in need.</p><em>Explore →</em></a>
+      <a class="org o1" href="#real-estate"><i><img class="vl" src="logo.png" alt="Vor logo"></i><h3>Vor Real Estate Development Ltd.</h3><small>ভোর রিয়েল এস্টেট ডেভেলপমেন্ট লিমিটেড</small><p>Flats, buildings and land, designed, developed and cared for.</p><em>Explore →</em></a>
+      <a class="org o2" href="#trading"><i><img class="vl" src="logo.png" alt="Vor logo"></i><h3>Vor Global Trading</h3><small>ভোর গ্লোবাল ট্রেডিং</small><p>Agro and essential goods and industrial bulk items, traded with honesty.</p><em>Explore →</em></a>
+      <a class="org o3" href="#homeo"><i><img class="vl" src="logo.png" alt="Vor logo"></i><h3>Vor Homeo</h3><small>ভোর হোমিও</small><p>Rooted in nature, restoring wellness. Homeopathic consultation in Dhaka.</p><em>Explore →</em></a>
+      <a class="org o4" href="#foundation"><i><img class="vl" src="logo.png" alt="Vor logo"></i><h3>Vor Foundation</h3><small>ভোর ফাউন্ডেশন</small><p>Standing with the distressed, orphans and communities in need.</p><em>Explore →</em></a>
     </div>
   </div>
 </section>
@@ -282,7 +292,7 @@ th{background:#2ea66a2e!important}
 <!-- ============ REAL ESTATE ============ -->
 <section class="pg org-pg o1" id="real-estate" aria-label="Vor Real Estate Development Ltd.">
   <div class="wrap">
-    <header class="oh"><i><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></i><div><h2>Vor Real Estate Development Ltd.</h2><small>ভোর রিয়েল এস্টেট ডেভেলপমেন্ট লিমিটেড</small></div></header>
+    <header class="oh"><i><img class="vl" src="logo.png" alt="Vor logo"></i><div><h2>Vor Real Estate Development Ltd.</h2><small>ভোর রিয়েল এস্টেট ডেভেলপমেন্ট লিমিটেড</small></div></header>
     <p class="lead">Real estate from land to living: we sell flats, develop buildings and land, and look after the design, decoration and upkeep of your home.</p>
     <div class="grid svc c3">
       <div class="card"><h3>Flat Sales</h3><p>Quality apartments offered with clear terms and honest dealing.</p></div>
@@ -299,7 +309,7 @@ th{background:#2ea66a2e!important}
 <!-- ============ TRADING ============ -->
 <section class="pg org-pg o2" id="trading" aria-label="Vor Global Trading">
   <div class="wrap">
-    <header class="oh"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><div><h2>Vor Global Trading</h2><small>ভোর গ্লোবাল ট্রেডিং · Rooted in trust, reaching the world</small></div></header>
+    <header class="oh"><i><img class="vl" src="logo.png" alt="Vor logo"></i><div><h2>Vor Global Trading</h2><small>ভোর গ্লোবাল ট্রেডিং · Rooted in trust, reaching the world</small></div></header>
     <div class="card vis"><h3>Vision</h3><p>To be a trusted Bangladeshi gateway to global markets for agro and essential-goods trade and industrial bulk items, where every shipment carries honesty, and every partnership grows with the dawn.</p></div>
     <h3 class="gold sh">Mission</h3>
     <div class="grid">
@@ -315,7 +325,7 @@ th{background:#2ea66a2e!important}
 <!-- ============ HOMEO ============ -->
 <section class="pg org-pg o3" id="homeo" aria-label="Vor Homeo">
   <div class="wrap">
-    <header class="oh"><i><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-5 6-8 10-10"/></svg></i><div><h2>Vor <span class="rp">Homeo</span></h2><small>ভোর হোমিও · Rooted in nature, restoring wellness</small></div></header>
+    <header class="oh"><i><img class="vl" src="logo.png" alt="Vor logo"></i><div><h2>Vor <span class="rp">Homeo</span></h2><small>ভোর হোমিও · Rooted in nature, restoring wellness</small></div></header>
     <p class="lead">হোমিওপ্যাথিক চিকিৎসা সেবা নিয়ে আমরা আছি আপনার পাশে।</p>
     <div class="split">
       <div>
@@ -346,7 +356,7 @@ th{background:#2ea66a2e!important}
 <!-- ============ FOUNDATION ============ -->
 <section class="pg org-pg o4" id="foundation" aria-label="Vor Foundation">
   <div class="wrap">
-    <header class="oh"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></i><div><h2>Vor Foundation</h2><small>ভোর ফাউন্ডেশন</small></div></header>
+    <header class="oh"><i><img class="vl" src="logo.png" alt="Vor logo"></i><div><h2>Vor Foundation</h2><small>ভোর ফাউন্ডেশন</small></div></header>
     <p class="lead">Social work with a human heart: standing with the distressed, caring for orphans and working for the development of our society.</p>
     <div class="grid svc c4">
       <div class="card"><h3>Support for the Distressed</h3><p>Help for people and families facing hardship.</p></div>
@@ -398,7 +408,6 @@ th{background:#2ea66a2e!important}
 <dialog id="dlg"></dialog>
 <footer>
   <span class="cp">© Vor Global · Rooted in trust, reaching the world</span>
-  <div class="ctl"><button id="pv_" aria-label="Previous page">‹</button><div id="dots"></div><button id="nx_" aria-label="Next page">›</button></div>
   <span class="cp r">ভোর গ্লোবাল</span>
 </footer>
 
@@ -533,67 +542,41 @@ sub('staff','s',a=>{rawS=a;mix()});sub('prof','p',a=>{profs=Object.fromEntries(a
 </script>
 <script src="admin.js"></script>
 <script>
-// Vor Global: side-by-side pages (left to right), links, arrows, dots, keyboard, mouse wheel, appointment form.
+// Vor Global: pages stacked top to bottom, smooth links, active menu highlight, appointment form.
 (function () {
-  var T = document.getElementById('track'), P = [].slice.call(T.children), ids = P.map(function (p) { return p.id; });
-  var nl = document.getElementById('nl'), dots = document.getElementById('dots');
-  var prev = document.getElementById('pv_'), next = document.getElementById('nx_'), cur = -1;
+  var P = [].slice.call(document.querySelectorAll('#track>.pg')), ids = P.map(function (p) { return p.id; });
+  var nl = document.getElementById('nl');
   var names = { home: 'Home', about: 'About', 'real-estate': 'Real Estate', trading: 'Trading', homeo: 'Homeo', foundation: 'Foundation', gallery: 'Gallery', contact: 'Contact', portal: 'Team Portal' };
-  ids.forEach(function (id, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.title = names[id] || id; b.setAttribute('aria-label', 'Go to ' + (names[id] || id));
-    b.onclick = function () { go(id); }; dots.appendChild(b);
-  });
-  var w = function () { return T.clientWidth || 1; };
-  function go(id, instant) {
-    var i = ids.indexOf(id); if (i < 0) return;
-    T.scrollTo({ left: i * w(), behavior: instant ? 'instant' : 'smooth' });
-    if (instant) mark(true);
+  function mark(id) {
+    [].forEach.call(nl.querySelectorAll('a'), function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + id); });
+    document.title = (id !== 'home' ? (names[id] + ' · ') : '') + 'Vor Global – Rooted in trust, reaching the world';
   }
-  function step(d) { var i = Math.max(0, Math.min(ids.length - 1, (cur < 0 ? 0 : cur) + d)); go(ids[i]); }
-  function mark(force) {
-    var i = Math.max(0, Math.min(ids.length - 1, Math.round(T.scrollLeft / w())));
-    if (i === cur && !force) return; cur = i;
-    [].forEach.call(nl.querySelectorAll('a'), function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + ids[i]); });
-    [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
-    prev.disabled = i === 0; next.disabled = i === ids.length - 1;
-    document.title = (i ? (names[ids[i]] + ' · ') : '') + 'Vor Global – Rooted in trust, reaching the world';
-    try { history.replaceState(null, '', '#' + ids[i]); } catch (e) {}
-  }
-  T.addEventListener('scroll', function () { mark(); }, { passive: true });
-  prev.onclick = function () { step(-1); }; next.onclick = function () { step(1); };
+  function go(id) { var s = document.getElementById(id); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute('href').slice(1); if (ids.indexOf(id) < 0) return;
-    e.preventDefault(); go(id); nl.classList.remove('open'); var mb = document.getElementById('mb'); if (mb) mb.setAttribute('aria-expanded', 'false');
+    e.preventDefault(); go(id); try { history.replaceState(null, '', '#' + id); } catch (x) {}
+    nl.classList.remove('open'); var mb = document.getElementById('mb'); if (mb) mb.setAttribute('aria-expanded', 'false');
   });
-  window.addEventListener('keydown', function (e) {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target.closest && e.target.closest('input,textarea,select,dialog,[contenteditable]')) return;
-    if (document.querySelector('dialog[open]')) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-    else if (e.key === 'Home') { e.preventDefault(); go(ids[0]); }
-    else if (e.key === 'End') { e.preventDefault(); go(ids[ids.length - 1]); }
-  });
-  var wl = 0;
-  T.addEventListener('wheel', function (e) {   // mouse wheel moves between pages, unless the page itself scrolls vertically
-    if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    var p = P[Math.max(cur, 0)]; if (p.scrollHeight > p.clientHeight + 4) return;
-    if (e.target.closest && e.target.closest('.tw,textarea,select')) return;
-    e.preventDefault(); var n = Date.now(); if (n - wl < 650) return; wl = n; step(e.deltaY > 0 ? 1 : -1);
-  }, { passive: false });
-  window.addEventListener('resize', function () { if (cur >= 0) T.scrollTo({ left: cur * w(), behavior: 'instant' }); });
-  window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (ids.indexOf(id) >= 0 && ids.indexOf(id) !== cur) go(id); });
-  var h = location.hash.slice(1); go(ids.indexOf(h) >= 0 ? h : ids[0], true);
+  var vis = {};
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { vis[x.target.id] = x.isIntersecting ? x.intersectionRatio : 0; });
+      var best = ids.slice().sort(function (a, b) { return (vis[b] || 0) - (vis[a] || 0); })[0];
+      if (best && vis[best]) mark(best);
+    }, { rootMargin: '-58px 0px -35% 0px', threshold: [0, .1, .25, .5, .75, 1] });
+    P.forEach(function (p) { io.observe(p); });
+  }
+  mark('home');
+  var h = location.hash.slice(1); if (ids.indexOf(h) >= 0) setTimeout(function () { document.getElementById(h).scrollIntoView(); }, 50);
 
   // Vor Homeo: appointment request opens WhatsApp with the details filled in
   var $ = function (s) { return document.querySelector(s); };
-  var af = ['#an', '#ap', '#ad', '#at', '#am'];
   if ($('#awa')) {
     var U = function () {
       return 'https://wa.me/8801754808001?text=' + encodeURIComponent('Appointment request (Vor Homeo)\nName: ' + $('#an').value + '\nPhone: ' + $('#ap').value + '\nPreferred date: ' + $('#ad').value + '\nPreferred time: ' + $('#at').value + '\nConcern: ' + $('#am').value);
     };
-    af.forEach(function (i) { $(i).addEventListener('input', function () { $('#awa').href = U(); }); $(i).addEventListener('change', function () { $('#awa').href = U(); }); });
+    ['#an', '#ap', '#ad', '#at', '#am'].forEach(function (i) { $(i).addEventListener('input', function () { $('#awa').href = U(); }); $(i).addEventListener('change', function () { $('#awa').href = U(); }); });
     $('#awa').addEventListener('click', function (e) {
       if (!$('#an').value.trim() || !$('#ap').value.trim() || !$('#ad').value.trim()) { e.preventDefault(); $('#awh').textContent = 'Please fill in the patient name, phone number and preferred date first.'; return; }
       $('#awa').href = U();

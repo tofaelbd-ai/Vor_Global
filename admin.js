@@ -45,7 +45,7 @@
     });
   }
 
-  var bar = el('div', '', document.body); bar.style.cssText = 'position:fixed;left:12px;bottom:56px;z-index:999;display:flex;gap:8px';
+  var bar = el('div', '', document.body); bar.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:999;display:flex;gap:8px';
   var eb = el('button', 'Edit text', bar, function () { setMode(mode === 'edit' ? '' : 'edit'); });
   var ab = el('button', '+ Add text', bar, function () { setMode(mode === 'add' ? '' : 'add'); });
   function setMode(m) { mode = m; eb.textContent = m === 'edit' ? 'Done editing' : 'Edit text'; ab.textContent = m === 'add' ? 'Click a section…' : '+ Add text'; }
