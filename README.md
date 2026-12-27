@@ -27,7 +27,7 @@ The Upstash Redis database is not connected to the project (step 3) or the proje
 ## First use
 - Open the site → **Team Portal** → user name `admin` and your `ADMIN_PASSWORD`.
 - **Staff** tab: add the Managing Director, Supervisors and Team members (Staff ID, user name, email, role, reports-to).
-- New staff sign in with their Staff ID or user name and the default password (set in `index.html` as `DP`). They must choose their own password at first sign-in.
+- New staff sign in with their Staff ID or user name and the auto-generated 10-character password the admin sends by WhatsApp or email. They must choose their own password at first sign-in.
 - **Vor Homeo → Health Awareness:** sign in as admin, open the Health Awareness page and use **+ Add post** (title, details, date, optional picture and Facebook post link). Visitors can only read.
 - As admin you can use **+ Add image** (Gallery page) and **Edit text / + Add text** (any public page) directly on the website.
 
@@ -37,7 +37,7 @@ The Upstash Redis database is not connected to the project (step 3) or the proje
 - Team Portal starts with no staff: the admin adds the Vor Global team.
 
 ## Security notes (inherited from the Obelisk portal design)
-- The default first-sign-in password is visible in the page source, so change `DP` in `index.html` before sharing the site and ask staff to sign in once to set their own password.
+- There is no default password. Passwords are auto-generated when staff are added (or when the admin presses Reset Pass, Email Pass or WhatsApp) and are never stored in readable form.
 - Task, staff-profile and password-hash records are readable and writable through `/api/data` without an admin check. Treat the portal as an internal convenience tool, not a vault. Hardening this is a good next step.
 
 ## Starter awareness posts
