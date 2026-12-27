@@ -255,12 +255,79 @@ footer .cp{white-space:normal}
 #pdlg{max-width:min(560px,94vw);width:94%}#pdlg textarea{min-height:140px}#pdlg .row2{margin:0}
 .posts{align-items:start}
 
-</style><script src="backend.js"></script></head><body>
+/* ===== v7: larger, clearer type ===== */
+html{font-size:clamp(17px,.35vw + 14.5px,22px)}
+body{line-height:1.7}
+nav{height:64px}
+nav .nl a{font-size:1rem;padding:8px 12px;font-weight:600}
+nav .brand b{font-size:1.15rem}nav .brand img{height:42px}
+.eyebrow{font-size:clamp(14px,1.1vw,17px);padding:6px 16px}
+.hl h1{font-size:clamp(46px,7vw,104px)}
+.hl .tag{font-size:clamp(17px,1.9vw,26px)}
+.lead{font-size:clamp(18px,1.6vw,25px);line-height:1.65}
+h2{font-size:clamp(28px,3.4vw,46px)}
+.card p,.card li,.org p,.post .px,.post p{font-size:1.05rem}
+.card h3,.org h3{font-size:clamp(18px,1.5vw,23px)}
+.org small,.post time,.fbbtn small{font-size:14px}
+.btn{font-size:1.05rem;padding:.75em 1.5em}
+.mut{color:var(--mut)}
+label,input,select,textarea{font-size:1rem}
+footer{height:50px;font-size:14px}
+#tm{margin-left:8px;width:42px;height:42px;flex:none;border-radius:50%;border:2px solid #ffffff99;background:#ffffff22;color:#f0c14b;font-size:22px;line-height:1;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#tm:hover{background:#ffffff40}
+@media(max-width:1180px){nav .nl a{padding:8px 9px;font-size:.95rem}}
+/* ===== v7: dark mode (deep green, never black) ===== */
+html[data-theme=dark]{--bg:#17352a;--bg2:#1a3b2e;--card:#214a39;--fg:#eef7f1;--mut:#bcd5c4;--bd:#3d6e56;--g:#86e0ae;--g2:#3fbf80;--lg:#1f4533;--nav:#0b4a2f;--gold:#e8b53a;color-scheme:dark}
+html[data-theme=dark],html[data-theme=dark] body{background:#17352a;color:var(--fg)}
+html[data-theme=dark] .pg:nth-child(odd){background:#17352a}
+html[data-theme=dark] .pg:nth-child(even){background:linear-gradient(180deg,#1c4232,#17352a)}
+html[data-theme=dark] #track>#portal{background:linear-gradient(135deg,#1c4232,#17352a 60%)}
+html[data-theme=dark] .org,html[data-theme=dark] .post,html[data-theme=dark] .fbbtn,html[data-theme=dark] .chip,html[data-theme=dark] .post .pa button{background:var(--card);color:var(--fg);border-color:var(--bd)}
+html[data-theme=dark] .card{background:var(--card);color:var(--fg);box-shadow:0 2px 14px #00000040}
+html[data-theme=dark] .card.vis{background:linear-gradient(135deg,#2a5a45,#214a39)}
+html[data-theme=dark] .card.ct{background:linear-gradient(135deg,#0b5d3b,#1f8a55);color:#fff}
+html[data-theme=dark] .chip{color:var(--g)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:#143025;color:var(--fg);border-color:var(--bd)}
+html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeholder{color:#8fb09b}
+html[data-theme=dark] table,html[data-theme=dark] th,html[data-theme=dark] td{color:var(--fg);border-color:var(--bd)}
+html[data-theme=dark] th{background:#2a5a45}
+html[data-theme=dark] tr:nth-child(even) td{background:#1c4232}
+html[data-theme=dark] dialog{background:var(--card);color:var(--fg);border-color:var(--bd)}
+html[data-theme=dark] dialog::backdrop{background:#000a}
+html[data-theme=dark] .btn.ghost{color:var(--g);border-color:var(--g)}
+html[data-theme=dark] .btn{color:#12261b}
+html[data-theme=dark] #bar button,html[data-theme=dark] .tabs button{color:var(--fg)}
+html[data-theme=dark] .tabs .on,html[data-theme=dark] .tabs button.on{color:#fff}
+html[data-theme=dark] a:not(.btn):not(.org):not(.fbbtn):not(.tp){color:#9be8bd}
+html[data-theme=dark] nav a,html[data-theme=dark] footer a{color:#fff}
+html[data-theme=dark] .fbfeed iframe{background:#214a39}
+html[data-theme=dark] .rp{background:#e04b4b}
+html[data-theme=dark] .hl h1 span,html[data-theme=dark] h3.gold{color:var(--gold)}
+html[data-theme=dark] .o1{--oc:#8be3b0}html[data-theme=dark] .o2{--oc:#7fd9a4}html[data-theme=dark] .o3{--oc:#ff9a90}html[data-theme=dark] .o4{--oc:#f2c85b}
+html[data-theme=dark] .org em,html[data-theme=dark] .org h3{color:var(--oc,var(--g))}
+
+/* ===== v8: gallery slider ===== */
+#gal{display:flex;grid-template-columns:none;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:min(720px,100%);margin:0 auto 4px;border-radius:18px;border:1px solid var(--bd);background:var(--card);box-shadow:0 6px 22px #0b5d3b1f}
+#gal::-webkit-scrollbar{display:none}
+#gal:empty{display:none}
+#gal>figure{flex:0 0 100%;min-width:100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--card)}
+#gal>figure img{width:100%;aspect-ratio:16/10;max-height:min(52vh,460px);object-fit:contain;background:var(--card)}
+#gal>figure figcaption{text-align:center;padding:10px 14px}
+#gctl{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto 0}
+#gctl[hidden]{display:none}
+#gctl>button{width:42px;height:42px;border-radius:50%;border:2px solid var(--g);background:var(--card);color:var(--g);font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px}
+#gctl>button:hover{background:var(--g);color:#fff}
+#gctl .gd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+#gctl .gd button{width:11px;height:11px;border-radius:6px;border:0;background:var(--bd);cursor:pointer;padding:0;transition:width .2s,background .2s}
+#gctl .gd button.on{width:28px;background:var(--gold)}
+
+</style><script>try{var t=localStorage.getItem("vg_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script><script src="backend.js"></script></head><body>
 <nav>
   <a class="brand" href="#home" aria-label="Vor Global home"><img class="vlogo" src="logo.png" alt="Vor Global logo"><b>VOR GLOBAL</b></a>
   <div class="nl" id="nl">
     <a href="#home">Home</a><a href="#about">About</a><a href="#real-estate">Real Estate</a><a href="#trading">Trading</a><a href="#homeo">Homeo</a><a href="#foundation">Foundation</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="tp" href="#portal">Team Portal</a>
   </div>
+  <button id="tm" type="button" aria-label="Switch to dark mode" title="Dark / Light mode">☾</button>
   <button id="mb" aria-label="Open menu" aria-expanded="false">☰</button>
 </nav>
 
@@ -629,6 +696,41 @@ sub('staff','s',a=>{rawS=a;mix()});sub('prof','p',a=>{profs=Object.fromEntries(a
       $('#awa').href = U();
     });
   }
+
+  // Gallery slider: auto-advances every 2.5 s, arrows and dots below the picture for manual browsing
+  (function () {
+    var g = document.getElementById('gal'), after = document.getElementById('galempty'); if (!g || !after) return;
+    var ctl = document.createElement('div'); ctl.id = 'gctl'; ctl.hidden = true;
+    var prev = document.createElement('button'), next = document.createElement('button'), dots = document.createElement('div');
+    prev.type = next.type = 'button'; prev.textContent = '‹'; next.textContent = '›'; prev.setAttribute('aria-label', 'Previous picture'); next.setAttribute('aria-label', 'Next picture'); dots.className = 'gd';
+    ctl.appendChild(prev); ctl.appendChild(dots); ctl.appendChild(next); after.parentNode.insertBefore(ctl, after.nextSibling);
+    var idx = 0, timer = 0, paused = false, count = 0;
+    function items() { return [].filter.call(g.children, function (f) { return f.style.display !== 'none'; }); }
+    function w() { return g.clientWidth || 1; }
+    function mark() { [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === idx); }); }
+    function show(i, instant) { var n = items().length; if (!n) return; idx = (i + n) % n; g.scrollTo({ left: idx * w(), behavior: instant ? 'auto' : 'smooth' }); mark(); }
+    function build() {
+      var n = items().length; if (n === count) return; count = n; dots.innerHTML = ''; ctl.hidden = n < 2; if (idx >= n) idx = 0;
+      for (var i = 0; i < n; i++) (function (k) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Picture ' + (k + 1)); d.onclick = function () { show(k); restart(); }; dots.appendChild(d); })(i);
+      mark();
+    }
+    function restart() { clearInterval(timer); timer = setInterval(function () { if (!paused && !document.hidden && count > 1) show(idx + 1); }, 2500); }
+    prev.onclick = function () { show(idx - 1); restart(); }; next.onclick = function () { show(idx + 1); restart(); };
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { g.addEventListener(e, function () { paused = true; }, { passive: true }); });
+    ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { g.addEventListener(e, function () { paused = false; restart(); }, { passive: true }); });
+    var st; g.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(function () { var n = items().length; if (!n) return; idx = Math.max(0, Math.min(n - 1, Math.round(g.scrollLeft / w()))); mark(); }, 80); }, { passive: true });
+    window.addEventListener('resize', function () { show(idx, true); });
+    new MutationObserver(build).observe(g, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    build(); restart();
+  })();
+
+  // Light / Dark mode (light is the default; the choice is remembered on this device)
+  (function () {
+    var b = document.getElementById('tm'), r = document.documentElement;
+    function paint() { var d = r.getAttribute('data-theme') === 'dark'; if (b) { b.textContent = d ? '☀' : '☾'; b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); } var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#07301e' : '#0b5d3b'; }
+    if (b) b.addEventListener('click', function () { var d = r.getAttribute('data-theme') === 'dark'; if (d) r.removeAttribute('data-theme'); else r.setAttribute('data-theme', 'dark'); try { localStorage.setItem('vg_theme', d ? 'light' : 'dark'); } catch (e) {} paint(); });
+    paint();
+  })();
 })();
 
 </script>
