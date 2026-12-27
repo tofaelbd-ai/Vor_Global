@@ -1,1 +1,36 @@
-# Vor_Global
+# Vor Global website
+
+Group website for **Vor Global** (ভোর গ্লোবাল) with its four enterprises:
+Vor Real Estate Development Ltd., Vor Global Trading, Vor Homeo and Vor Foundation.
+Pages slide side by side (left to right) and work on mobile, tablet, laptop, desktop and wide screens.
+The **Team Portal** (tasks, staff IDs, password management, reports) is the same as on the Obelisk Group website.
+
+## Files
+| File | Purpose |
+|---|---|
+| `index.html` | The whole website and the Team Portal |
+| `backend.js`, `admin.js` | Browser helpers (shared database client, admin gallery and text editing) |
+| `api/data.js` | Vercel serverless function that stores tasks, staff, passwords, gallery and edited text |
+| `logo.png`, `favicon.png` | Vor Global logo |
+
+## Put it online (GitHub + Vercel only)
+1. **GitHub:** create a new repository and upload *all* files and folders (keep the `api` folder).
+2. **Vercel:** *Add New → Project*, import the repository, click **Deploy** (no build settings are needed).
+3. **Database:** in the Vercel project open **Storage → Create Database → Upstash Redis** (free plan is enough) and **connect it to this project**. This adds the `KV_REST_API_URL` and `KV_REST_API_TOKEN` variables automatically.
+4. **Admin password:** *Settings → Environment Variables* → add `ADMIN_PASSWORD` with a strong password only you know.
+5. **Redeploy** the project (Deployments → ⋯ → Redeploy) so the variables take effect.
+
+## First use
+- Open the site → **Team Portal** → user name `admin` and your `ADMIN_PASSWORD`.
+- **Staff** tab: add the Managing Director, Supervisors and Team members (Staff ID, user name, email, role, reports-to).
+- New staff sign in with their Staff ID or user name and the default password (set in `index.html` as `DP`). They must choose their own password at first sign-in.
+- As admin you can use **+ Add image** (Gallery page) and **Edit text / + Add text** (any public page) directly on the website.
+
+## To complete later
+- Mission and Vision of Vor Real Estate Development Ltd., Vor Homeo and Vor Foundation (placeholders are on those pages).
+- Vor Homeo patient-management software link and any further appointment features.
+- Team Portal starts with no staff: the admin adds the Vor Global team.
+
+## Security notes (inherited from the Obelisk portal design)
+- The default first-sign-in password is visible in the page source, so change `DP` in `index.html` before sharing the site and ask staff to sign in once to set their own password.
+- Task, staff-profile and password-hash records are readable and writable through `/api/data` without an admin check. Treat the portal as an internal convenience tool, not a vault. Hardening this is a good next step.
