@@ -39,3 +39,6 @@ The Upstash Redis database is not connected to the project (step 3) or the proje
 ## Security notes (inherited from the Obelisk portal design)
 - The default first-sign-in password is visible in the page source, so change `DP` in `index.html` before sharing the site and ask staff to sign in once to set their own password.
 - Task, staff-profile and password-hash records are readable and writable through `/api/data` without an admin check. Treat the portal as an internal convenience tool, not a vault. Hardening this is a good next step.
+
+## Starter awareness posts
+Six starter posts are added automatically the first time the site loads (images in `photos/`). Edit or delete them as admin in Health Awareness.
