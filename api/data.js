@@ -1,6 +1,6 @@
 // Shared storage for all devices (Upstash Redis, connected through Vercel Storage).
 const SEED = {}; // No staff are pre-loaded: the admin adds the Vor Global team in the Team Portal (Staff tab).
-const OPEN = ['tasks','notes','cred','prof','resets'], ADMIN = ['staff','gallery','text'];
+const OPEN = ['tasks','notes','cred','prof','resets'], ADMIN = ['staff','gallery','text','posts'];
 const find = end => process.env[Object.keys(process.env).find(k => k.endsWith(end))];
 const URL_ = find('KV_REST_API_URL') || find('UPSTASH_REDIS_REST_URL');
 const TOKEN = find('KV_REST_API_TOKEN') || find('UPSTASH_REDIS_REST_TOKEN');

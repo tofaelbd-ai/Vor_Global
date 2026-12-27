@@ -235,6 +235,26 @@ footer{height:auto;min-height:44px;padding:14px clamp(10px,2vw,28px);position:st
 footer .cp{white-space:normal}
 @media(max-width:700px){footer .cp{display:block;text-align:center;flex:1 1 100%}footer .cp.r{display:none}}
 
+/* Facebook button + awareness posts */
+.fbbtn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:#fff;color:var(--fg);border:1px solid var(--bd);border-left:5px solid #1877F2;border-radius:14px;padding:8px 16px 8px 10px;box-shadow:0 2px 10px #0b5d3b14;transition:transform .15s}
+.fbbtn:hover{transform:translateY(-2px)}.fbbtn .fbl{width:38px;height:38px;flex:none}.fbbtn b{display:block;font-size:15px}.fbbtn small{display:block;color:var(--mut);font-size:12.5px}
+.fbrow{margin:12px 0 8px}
+.awsplit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+@media(max-width:960px){.awsplit{grid-template-columns:1fr}}
+.posts{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.post{background:#fff;border:1px solid var(--bd);border-top:4px solid #c0392b;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px #0b5d3b14;display:flex;flex-direction:column}
+.post img.pi{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eef8f0;cursor:zoom-in}
+.post .pb2{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.post time{font-size:12.5px;color:var(--mut);font-weight:700;letter-spacing:.5px}
+.post h3{margin:0;color:var(--g);font-size:1.12em}
+.post .px{white-space:pre-wrap;margin:0;max-height:9.5em;overflow:hidden;position:relative}.post .px.open{max-height:none}
+.post .more{align-self:flex-start;background:none;border:0;color:#c0392b;font-weight:800;cursor:pointer;padding:0;font:inherit;font-weight:800}
+.post .pl{font-weight:800;color:#1877F2;text-decoration:none}.post .pa{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.post .pa button{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:5px 12px;cursor:pointer;font:inherit;font-weight:700}
+#postsempty{display:none}.fbfeed iframe{display:block;margin:6px auto 12px;border-radius:10px;background:#f3fbf5;min-height:200px}
+#pdlg{max-width:min(560px,94vw);width:94%}#pdlg textarea{min-height:140px}#pdlg .row2{margin:0}
+.posts{align-items:start}
+
 </style><script src="backend.js"></script></head><body>
 <nav>
   <a class="brand" href="#home" aria-label="Vor Global home"><img class="vlogo" src="logo.png" alt="Vor Global logo"><b>VOR GLOBAL</b></a>
@@ -333,7 +353,8 @@ footer .cp{white-space:normal}
           <p>DHMS (Dhaka), PG (Hom) London<br>M.Com (DU), Homeopathic Consultant<br>Reg. No. 27818</p>
           <p><b>Chamber</b><br>Alabdirtek (Siddik Nagar), Pallabi, Dhaka-1206</p>
           <p><b>Phone / WhatsApp</b><br><a href="tel:+8801754808001">01754-808001</a></p>
-          <p><a class="btn" href="https://www.facebook.com/VorHomeo" target="_blank" rel="noopener">Vor Homeo on Facebook</a></p>
+          <p class="fbrow"><a class="fbbtn" href="https://www.facebook.com/VorHomeo" target="_blank" rel="noopener"><svg class="fbl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path fill="#fff" d="M26.6 38V26h4l.6-4.7h-4.6v-3c0-1.4.4-2.3 2.3-2.3h2.4v-4.2c-.4-.1-1.9-.2-3.5-.2-3.5 0-5.9 2.1-5.9 6v3.4h-4V26h4v12z"/></svg><span><b>Vor Homeo on Facebook</b><small>facebook.com/VorHomeo</small></span></a></p>
+          <p><a class="btn" href="#awareness">Health Awareness posts →</a></p>
         </div>
         <div class="card mv"><h3>Mission &amp; Vision</h3><p class="mut">The mission and vision of Vor Homeo will be published here soon.</p></div>
       </div>
@@ -349,6 +370,25 @@ footer .cp{white-space:normal}
         <p><a class="btn wa" id="awa" target="_blank" rel="noopener" href="https://wa.me/8801754808001">Request via WhatsApp</a></p>
         <p class="mut" id="awh">Your request opens in WhatsApp, and the clinic will confirm your appointment. In an emergency, please go to the nearest hospital.</p>
       </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOMEO: HEALTH AWARENESS ============ -->
+<section class="pg org-pg o3" id="awareness" aria-label="Vor Homeo health awareness">
+  <div class="wrap">
+    <header class="oh"><i><img class="vl" src="logo.png" alt="Vor logo"></i><div><h2>Health Awareness</h2><small>Vor Homeo · জনসচেতনতার তথ্য</small></div></header>
+    <p class="lead">Helpful health information for everyone, shared by Vor Homeo. This is general awareness material and does not replace a consultation with a qualified doctor.</p>
+    <div class="awsplit">
+      <div>
+        <p><button class="btn" id="addpost" hidden>+ Add post</button></p>
+        <div class="posts" id="posts"></div>
+        <p class="mut" id="postsempty">Awareness posts will appear here soon.</p>
+      </div>
+      <aside class="card fbfeed"><h3>From our Facebook page</h3>
+        <iframe title="Vor Homeo on Facebook" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FVorHomeo&amp;tabs=timeline&amp;width=500&amp;height=640&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=true&amp;show_facepile=false" width="500" height="640" style="border:0;overflow:hidden;width:100%;max-width:500px" allow="encrypted-media"></iframe>
+        <p><a class="fbbtn" href="https://www.facebook.com/VorHomeo" target="_blank" rel="noopener"><svg class="fbl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path fill="#fff" d="M26.6 38V26h4l.6-4.7h-4.6v-3c0-1.4.4-2.3 2.3-2.3h2.4v-4.2c-.4-.1-1.9-.2-3.5-.2-3.5 0-5.9 2.1-5.9 6v3.4h-4V26h4v12z"/></svg><span><b>Open Facebook page</b><small>See all posts, photos and reels</small></span></a></p>
+      </aside>
     </div>
   </div>
 </section>
@@ -406,6 +446,7 @@ footer .cp{white-space:normal}
 </main>
 
 <dialog id="dlg"></dialog>
+<dialog id="pdlg"></dialog>
 <footer>
   <span class="cp">© Vor Global · Rooted in trust, reaching the world</span>
   <span class="cp r">ভোর গ্লোবাল</span>
@@ -540,15 +581,16 @@ const T=setTimeout(()=>err('The data can’t be reached yet. It may be out of da
 const sub=(c,k,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));ok[k]=1;if(ok.s&&ok.t&&ok.n){clearTimeout(T);if(msg.startsWith('The data'))msg=''}render()},e=>err('Could not load '+c+': '+(e.message||'error')));
 sub('staff','s',a=>{rawS=a;mix()});sub('prof','p',a=>{profs=Object.fromEntries(a.map(p=>[p.id,p]));mix()});sub('tasks','t',a=>tasks=a);sub('notes','n',a=>notes=a);sub('resets','r',a=>resets=a);render(true)})();
 </script>
-<script src="admin.js"></script>
+<script src="admin.js"></script><script src="posts.js"></script>
 <script>
 // Vor Global: pages stacked top to bottom, smooth links, active menu highlight, appointment form.
 (function () {
   var P = [].slice.call(document.querySelectorAll('#track>.pg')), ids = P.map(function (p) { return p.id; });
   var nl = document.getElementById('nl');
-  var names = { home: 'Home', about: 'About', 'real-estate': 'Real Estate', trading: 'Trading', homeo: 'Homeo', foundation: 'Foundation', gallery: 'Gallery', contact: 'Contact', portal: 'Team Portal' };
+  var names = { home: 'Home', about: 'About', 'real-estate': 'Real Estate', trading: 'Trading', homeo: 'Homeo', awareness: 'Health Awareness', foundation: 'Foundation', gallery: 'Gallery', contact: 'Contact', portal: 'Team Portal' };
   function mark(id) {
-    [].forEach.call(nl.querySelectorAll('a'), function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + id); });
+    var m = id === 'awareness' ? 'homeo' : id;
+    [].forEach.call(nl.querySelectorAll('a'), function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + m); });
     document.title = (id !== 'home' ? (names[id] + ' · ') : '') + 'Vor Global – Rooted in trust, reaching the world';
   }
   function go(id) { var s = document.getElementById(id); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }

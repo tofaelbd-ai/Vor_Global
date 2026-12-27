@@ -52,7 +52,7 @@
   var key = function (s) { for (var h = 5381, i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return 'k' + h; };
   function nodes(root) {
     var w = document.createTreeWalker(root, 4), a = [], n;
-    while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest('script,style,#portal,#gal,dialog,.ax,.gc,button,select')) a.push(n);
+    while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest('script,style,#portal,#gal,#posts,dialog,.ax,.gc,button,select')) a.push(n);
     return a;
   }
   function apply() {

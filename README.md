@@ -10,6 +10,7 @@ The **Team Portal** (tasks, staff IDs, password management, reports) is the same
 |---|---|
 | `index.html` | The whole website and the Team Portal |
 | `backend.js`, `admin.js` | Browser helpers (shared database client, admin gallery and text editing) |
+| `posts.js` | Vor Homeo Health Awareness posts (admin adds, edits, deletes) |
 | `api/data.js` | Vercel serverless function that stores tasks, staff, passwords, gallery and edited text |
 | `logo.png`, `favicon.png` | Vor Global logo |
 
@@ -27,6 +28,7 @@ The Upstash Redis database is not connected to the project (step 3) or the proje
 - Open the site → **Team Portal** → user name `admin` and your `ADMIN_PASSWORD`.
 - **Staff** tab: add the Managing Director, Supervisors and Team members (Staff ID, user name, email, role, reports-to).
 - New staff sign in with their Staff ID or user name and the default password (set in `index.html` as `DP`). They must choose their own password at first sign-in.
+- **Vor Homeo → Health Awareness:** sign in as admin, open the Health Awareness page and use **+ Add post** (title, details, date, optional picture and Facebook post link). Visitors can only read.
 - As admin you can use **+ Add image** (Gallery page) and **Edit text / + Add text** (any public page) directly on the website.
 
 ## To complete later
