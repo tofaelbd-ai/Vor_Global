@@ -50,6 +50,7 @@
   var user = { canEdit: async function () { return !!token(); } };
   window.claude = {
     use: async function (n) { return { db: db, user: user, assets: assets, downloads: downloads }[n] || null; },
+    api: function (o) { return call(o); },
     adminSignIn: async function (pw) { await call({ op: 'login' }, pw); sessionStorage.setItem('vg_admin', pw); }
   };
 })();

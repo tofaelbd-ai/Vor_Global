@@ -42,3 +42,13 @@ The Upstash Redis database is not connected to the project (step 3) or the proje
 
 ## Starter awareness posts
 Six starter posts are added automatically the first time the site loads (images in `photos/`). Edit or delete them as admin in Health Awareness.
+
+## Attendance / Movement
+Every signed-in person (staff, supervisor, MD, Admin) has an **ATTENDANCE / MOVEMENT** button left of Logout. One button toggles IN and OUT. Time is stamped by the Vercel server (device time is ignored) and the device location is required for every punch. Up to 10 IN/OUT per day. First IN = Attendance IN, last OUT = Attendance OUT, everything between = Movements (need approval by the immediate supervisor or higher). A day under 8 hours (or with no OUT) is red until approved, then green. Records live in the `att` collection and are served only through authenticated `/api/data` operations (never in the public GET).
+
+## Attendance & Movement (v12)
+- Max 10 punches a day (IN + OUT together); the 10th is always an OUT.
+- OUT asks for a type: Leaving office / End of day (no reason), Personal movement (optional), Official movement (reason required).
+- Every movement (OUT then IN) is Pending until approved or rejected (rejection needs a written reason) by the supervisor chain, MD or Admin.
+- Under 8 hours or no OUT = Red until approved; a new punch cancels an earlier day approval and recalculates.
+- Supervisors, MD and Admin get an APPROVALS tab. CSV and print include approved/pending/rejected counts and decisions.

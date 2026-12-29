@@ -9,6 +9,25 @@ async function redis(...cmd) {
   const r = await fetch(URL_, { method: 'POST', headers: { Authorization: 'Bearer ' + TOKEN }, body: JSON.stringify(cmd) });
   const j = await r.json(); if (j.error) throw new Error(j.error); return j.result;
 }
+
+// ---- Attendance & Movement: the server stamps the time (device clocks are never used) ----
+const BD = 6 * 3600e3, dayOf = t => new Date(t + BD).toISOString().slice(0, 10);
+const trim = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+async function loadAll() {
+  const a = await redis('HGETALL', 'vg'), staff = {}, att = {}, cred = {};
+  for (let i = 0; i < a.length; i += 2) {
+    const [c, id] = a[i].split('/');
+    if (c === 'staff') staff[id] = JSON.parse(a[i + 1]); else if (c === 'att') att[id] = JSON.parse(a[i + 1]);
+  }
+  return { staff, att };
+}
+const chainOf = (staff, id) => { const o = []; let c = id === 'admin' ? null : (staff[id] || {}).sup, n = 0; while (c && n++ < 10) { o.push(c); c = c === 'admin' ? null : (staff[c] || {}).sup; } return o; };
+async function who(b, isAdmin, staff) {
+  if (b.uid === 'admin') return isAdmin ? 'admin' : null;
+  if (!b.uid || !b.h || !staff[b.uid]) return null;
+  const c = await redis('HGET', 'vg', 'cred/' + b.uid);
+  return c && JSON.parse(c).h === b.h ? b.uid : null;
+}
 module.exports = async (req, res) => {
   const out = (c, o) => { res.statusCode = c; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(o)); };
   try {
@@ -29,7 +48,7 @@ module.exports = async (req, res) => {
         a = await redis('HGETALL', 'vg');
       }
       const all = {};
-      for (let i = 0; i < a.length; i += 2) { const [c, id] = a[i].split('/'); (all[c] = all[c] || {})[id] = JSON.parse(a[i + 1]); }
+      for (let i = 0; i < a.length; i += 2) { const [c, id] = a[i].split('/'); if (c === 'att') continue; (all[c] = all[c] || {})[id] = JSON.parse(a[i + 1]); }
       res.setHeader('Cache-Control', 'no-store'); return out(200, all);
     }
     const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -39,6 +58,55 @@ module.exports = async (req, res) => {
       if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.data) || b.data.length > 900000) return out(400, { error: 'Image is too large.' });
       const id = 'img_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       await redis('SET', 'img:' + id, b.data); return out(200, { id });
+    }
+    if (b.op === 'att' || b.op === 'punch' || b.op === 'approve') {
+      const { staff, att } = await loadAll(), uid = await who(b, isAdmin, staff);
+      if (!uid) return out(401, { error: 'Please sign in again.' });
+      const now = Date.now(), today = dayOf(now);
+      if (b.op === 'att') {
+        const from = /^\d{4}-\d{2}-\d{2}$/.test(b.from || '') ? b.from : dayOf(now - 120 * 864e5), docs = {};
+        for (const k in att) { const d = att[k]; if (d.d < from) continue; if (uid === 'admin' || d.uid === uid || chainOf(staff, d.uid).includes(uid)) docs[k] = d; }
+        return out(200, { now, today, docs });
+      }
+      if (b.op === 'punch') {
+        const lat = Number(b.lat), lng = Number(b.lng), acc = Number(b.acc) || 0;
+        if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return out(400, { error: 'Your location is required. Please turn on Location (GPS) and allow it for this site.' });
+        const key = uid + '_' + today, me = staff[uid] || { name: 'Admin', des: 'Admin', sid: 'VG-001' };
+        // Only one punch per person at a time (stops double taps and two devices racing each other).
+        if (await redis('SET', 'lock:' + key, '1', 'NX', 'EX', '4') !== 'OK') return out(409, { error: 'Another punch is being recorded. Please wait a few seconds.' });
+        const d = att[key] || { uid, sid: me.sid || '', name: me.name || '', des: me.des || (uid === 'admin' ? 'Admin' : ''), d: today, p: [], appr: { m: {} } };
+        d.sid = me.sid || d.sid; d.name = me.name || d.name; d.des = me.des || d.des;
+        const rel = () => redis('DEL', 'lock:' + key);
+        if (d.p.length >= 10) { await rel(); return out(409, { error: 'You have reached the limit of 10 punches (IN + OUT) for today.' }); }
+        const k = d.p.length % 2 === 0 ? 'in' : 'out';
+        if (b.exp && b.exp !== k) { await rel(); return out(409, { error: 'Your status has changed (maybe from another device). The screen has been refreshed, please check and press again.', stale: true }); }
+        const e = { k, t: now, lat: +lat.toFixed(6), lng: +lng.toFixed(6), acc: Math.round(acc) };
+        if (k === 'out') {
+          const c = ['end', 'personal', 'official'].includes(b.cat) ? b.cat : 'personal', r = trim(b.reason, 200);
+          if (c === 'official' && r.length < 3) { await rel(); return out(400, { error: 'For an Official Movement, please write where you are going and why.' }); }
+          e.c = c; if (r) e.r = r;
+        }
+        d.p.push(e);
+        if (d.appr) delete d.appr.day; // times changed: any earlier day approval is cancelled and recalculated
+        await redis('HSET', 'vg', 'att/' + key, JSON.stringify(d));
+        return out(200, { k, t: now, n: d.p.length, e });
+      }
+      const emp = trim(b.emp, 60), day = trim(b.d, 10), key = emp + '_' + day, d = att[key];
+      if (!d) return out(404, { error: 'Record not found.' });
+      if (uid !== 'admin' && !chainOf(staff, emp).includes(uid)) return out(403, { error: 'Only the immediate supervisor or a higher position can approve or reject this.' });
+      const dec = b.dec === 'r' ? 'r' : 'a', why = trim(b.why, 300);
+      if (dec === 'r' && why.length < 3) return out(400, { error: 'Please write the reason for rejection.' });
+      d.appr = d.appr || { m: {} }; d.appr.m = d.appr.m || {};
+      const who_ = { by: uid, name: uid === 'admin' ? 'Admin' : (staff[uid] || {}).name || '', t: now, st: dec }; if (dec === 'r') who_.why = why;
+      const n = d.p.length;
+      if (b.target === 'day') {
+        const full = n >= 2 && n % 2 === 0 && d.p[n - 1].t - d.p[0].t >= 8 * 36e5;
+        if (full) return out(400, { error: 'This day is already a full day, nothing to approve.' });
+        if (n % 2 === 1 && d.d === today) return out(400, { error: 'The employee is still in the office today.' });
+        d.appr.day = who_;
+      } else if (Number.isInteger(b.target) && b.target >= 0 && b.target < Math.floor((n - 1) / 2)) d.appr.m[b.target] = who_;
+      else return out(400, { error: 'Nothing to approve.' });
+      await redis('HSET', 'vg', 'att/' + key, JSON.stringify(d)); return out(200, { ok: true });
     }
     if (!OPEN.includes(b.col) && !(isAdmin && ADMIN.includes(b.col))) return out(403, { error: 'Only the Admin can do this.' });
     const f = b.col + '/' + b.id;

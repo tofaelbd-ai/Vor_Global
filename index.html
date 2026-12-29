@@ -334,6 +334,44 @@ html.in #nlo{padding:6px 12px;font-size:.88rem}
 @media(max-width:480px){nav .brand b{font-size:.85rem;letter-spacing:.3px}html.in nav .brand b{font-size:.78rem;letter-spacing:0}nav .brand img{height:34px}#nlo,html.in #nlo{padding:5px 9px;font-size:.78rem;margin-left:2px}#tm{width:36px;height:36px;margin-left:4px;font-size:19px}}
 .nw{white-space:nowrap}
 
+/* ===== v11: attendance ===== */
+.pbtn button.attb{background:var(--gold);color:#12261b;border:2px solid var(--gold);font-weight:800;border-radius:999px;padding:.55em 1.1em;cursor:pointer;letter-spacing:.3px}
+.pbtn button.attb:hover{filter:brightness(1.07)}
+.atth{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.atth h3{margin:0 0 4px}.clk{font:800 clamp(26px,3.6vw,40px)/1.1 Inter,system-ui,sans-serif;color:var(--g);margin:0}
+.attm p{margin:.2em 0}
+.btn.attgo{font-size:1.15rem;padding:.95em 1.6em;border-radius:14px;letter-spacing:.5px;color:#fff}
+.btn.attgo.i{background:#0b6b3f}.btn.attgo.o{background:#c0392b}.btn.attgo:disabled{background:#9aa;cursor:not-allowed}
+.atwarn{margin:12px 0;padding:10px 14px;border-radius:12px;background:#fff4d6;border:1px solid #e3b73f;color:#6b4e00;font-weight:700}
+.attfl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}.attfl label{min-width:150px}.attfl .ck{display:flex;gap:8px;align-items:center;min-width:0}
+.atbl td{vertical-align:top;white-space:normal}.atbl .mvc{min-width:260px}
+.atbl tr.ar.rd td{background:#fde9e7}.atbl tr.ar.gr td{background:#e8f6ee}
+.mvl{padding:6px 0;border-bottom:1px dashed var(--bd)}.mvl:last-child{border:0}
+.lk{font-size:.85em;white-space:nowrap}
+.chp{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;margin:2px 4px 2px 0;background:#eef2ee;color:#344}
+.chp.g{background:#d5f0df;color:#0b5d3b}.chp.r{background:#f9c9c4;color:#a1281c}.chp.a{background:#ffe9b3;color:#7a5600}.chp.n{background:#e4ebe6;color:#344}
+.mini{border:1px solid var(--g);background:var(--card);color:var(--g);border-radius:999px;padding:3px 12px;font-weight:700;cursor:pointer}.mini:hover{background:var(--g);color:#fff}
+@media(max-width:820px){.atth{grid-template-columns:1fr}.btn.attgo{width:100%}}
+html[data-theme=dark] .atbl tr.ar.rd td{background:#4a2420}html[data-theme=dark] .atbl tr.ar.gr td{background:#1d4a33}
+html[data-theme=dark] .atwarn{background:#4a3b10;border-color:#a07d1c;color:#ffe29a}
+html[data-theme=dark] .chp{background:#2f5a45;color:#e6f5ec}html[data-theme=dark] .chp.g{background:#1f6b45;color:#dff7e8}html[data-theme=dark] .chp.r{background:#7a2a22;color:#ffd9d4}html[data-theme=dark] .chp.a{background:#6b5314;color:#ffe9b3}
+@media print{.atwarn,.attfl,.attc .attgo,#atcsv,#atprt,.mini{display:none!important}.atbl td,.atbl th{font-size:10px}}
+.pbtn button.attb{white-space:nowrap;font-size:.92rem}
+.atbl td:nth-child(1),.atbl td:nth-child(2),.atbl td:nth-child(5),.atbl td:nth-child(7),.atbl td:nth-child(8),.atbl td:nth-child(9){white-space:nowrap}
+.attfl label.ck{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap;padding-bottom:10px}
+.attfl label.ck input{width:auto;margin:0}
+.pb2{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;justify-content:flex-end}
+@media(max-width:480px){.pb2{flex-wrap:wrap;justify-content:center}.pbtn button.attb{font-size:.82rem;padding:.5em .9em}}
+
+/* ===== v12: attendance approvals ===== */
+.atabs{display:flex;gap:8px;margin:12px 0}.atab{border:2px solid var(--g);background:transparent;color:var(--g);border-radius:999px;padding:.5em 1.2em;font-weight:800;cursor:pointer}.atab.on{background:var(--g);color:#fff}
+.rdo{display:grid;gap:8px;margin:10px 0}.rdo label{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;border:1px solid var(--line,#cfd8d2);border-radius:10px;padding:10px 12px;cursor:pointer}.rdo label small{grid-column:2;color:var(--mut,#667)}.rdo input{width:auto;margin:0}
+.er{color:#c0392b;font-weight:700;margin:.3em 0}
+.apc{border:1px solid var(--line,#cfd8d2);border-left:5px solid #c0392b;border-radius:10px;padding:10px 14px;margin:10px 0;display:grid;gap:6px}
+.mini.rj{background:#c0392b;color:#fff;border-color:#c0392b}
+.chp.r small,.chp.g small{font-weight:400}
+@media print{.atabs,.mini{display:none!important}}
+
 </style><script>try{var t=localStorage.getItem("vg_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script><script src="backend.js"></script></head><body>
 <nav>
   <a class="brand" href="#home" aria-label="Vor Global home"><img class="vlogo" src="logo.png" alt="Vor Global logo"><b>VOR GLOBAL</b></a>
@@ -559,15 +597,105 @@ async function note(to,txt,tid){if(to)await db.collection('notes').add({to,txt,t
 function tabs(){const r=role();if(mc)return[['pw','Set new password']];const p=r==='admin'?[]:[['mp','My Profile'],['pw','Password']];return(r==='admin'?[['dash','Dashboard'],['new','New Task'],['staff','Staff'],['rep','Report'],['al','Alerts']]:(r==='supervisor'||r==='md')?[['dash','Dashboard'],['new','New Task'],['rep','Report'],['al','Alerts']]:r==='team'?[['dash','My Tasks'],['al','Alerts']]:[]).concat(p)}
 const IC={dash:'<path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',new:'<path d="M12 5v14M5 12h14"/>',staff:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6"/>',rep:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',al:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',mp:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',pw:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||''}</svg>`;
-const TT=()=>({dash:role()==='team'?'MY TASKS':role()==='admin'?'ALL TASKS':'TEAM TASKS',new:'NEW TASK',staff:'STAFF',rep:'REPORT',al:'ALERTS',pw:'PASSWORD',mp:'MY PROFILE'});
+const TT=()=>({dash:role()==='team'?'MY TASKS':role()==='admin'?'ALL TASKS':'TEAM TASKS',new:'NEW TASK',staff:'STAFF',rep:'REPORT',al:'ALERTS',pw:'PASSWORD',mp:'MY PROFILE',att:'ATTENDANCE / MOVEMENT'});
 function bar(){const r=role(),un=notes.filter(n=>n.to===me&&!n.read).length,s=staff.find(x=>x.id===me),d=new Date(),dt=`${d.toLocaleDateString('en-GB',{weekday:'long'})}, ${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'long'})} ${d.getFullYear()}`;
-$('#bar').innerHTML=(r?`<div class="ph"><div class="phl"><img data-lg alt="Vor Global"></div><div class="pht"><h1 class="ptitle">${TT()[view]||'TEAM PORTAL'}</h1><div class="pdate">${dt}</div></div><div class="phr"><div class="puser">${av(me==='admin'?{name:'Admin'}:(s||{name:'?'}),64)}<b>${esc(me==='admin'?'Admin':nm(me))}</b></div><span class="rb">${RL[r].toUpperCase()}</span><div class="pbtn">${r==='admin'||r==='md'||r==='supervisor'?'<button data-v="new">+ Add Task</button>':''}<button data-so="1">Logout</button></div></div></div><div class="tabs2">${tabs().map(t=>`<button data-v="${t[0]}" class="${view===t[0]?'on':''}">${ico(t[0])}${t[1]}${t[0]==='al'&&un?`<span class="bdg">${un}</span>`:''}</button>`).join('')}</div>`:'')+(msg?`<div class="err">${esc(msg)}</div>`:'');
+$('#bar').innerHTML=(r?`<div class="ph"><div class="phl"><img data-lg alt="Vor Global"></div><div class="pht"><h1 class="ptitle">${TT()[view]||'TEAM PORTAL'}</h1><div class="pdate">${dt}</div></div><div class="phr"><div class="puser">${av(me==='admin'?{name:'Admin'}:(s||{name:'?'}),64)}<b>${esc(me==='admin'?'Admin':nm(me))}</b></div><span class="rb">${RL[r].toUpperCase()}</span><div class="pbtn">${r==='admin'||r==='md'||r==='supervisor'?'<button data-v="new">+ Add Task</button>':''}<span class="pb2">${mc?'':`<button data-v="att" class="attb">ATTENDANCE / MOVEMENT${attBadge()}</button>`}<button data-so="1">Logout</button></span></div></div></div><div class="tabs2">${tabs().map(t=>`<button data-v="${t[0]}" class="${view===t[0]?'on':''}">${ico(t[0])}${t[1]}${t[0]==='al'&&un?`<span class="bdg">${un}</span>`:''}</button>`).join('')}</div>`:'')+(msg?`<div class="err">${esc(msg)}</div>`:'');
 const hl=document.querySelectorAll('.vlogo');document.querySelectorAll('#bar [data-lg]').forEach((e,i)=>{if(hl[i])e.src=hl[i].src});
 document.querySelectorAll('#bar [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render(true)});const so=$('#bar [data-so]');if(so)so.onclick=()=>{me='';mc=false;view='';try{sessionStorage.clear()}catch(e){}render(true)}}
+/* ===== Attendance & Movement ===== */
+let ATTD=null,attBusy=false,attOff=0,attSig='',AF={e:'',f:'',u:'',p:false,tab:'rec'},attTick=0;
+const HRS=8,MAXP=10,TZ='Asia/Dhaka';
+const CATS={end:'Leaving office / End of day',personal:'Personal movement',official:'Official movement / Traveling'};
+const fdt=t=>new Date(t).toLocaleString('en-GB',{timeZone:TZ,day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+const dur=h=>{const m=Math.round(h*60);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+const aSt=a=>!a?'p':a.st==='r'?'r':'a';
+const hasSub=()=>role()==='admin'||staff.some(s=>chain(s.id).includes(me));
+const hh=()=>{try{return sessionStorage.getItem('vg_h')||''}catch(e){return''}};
+const tmf=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+const chain=id=>{const o=[];let c=id==='admin'?null:(staff.find(s=>s.id===id)||{}).sup,n=0;while(c&&n++<10){o.push(c);c=c==='admin'?null:(staff.find(s=>s.id===c)||{}).sup}return o};
+const canAp=d=>role()==='admin'||chain(d.uid).includes(me);
+const loc=p=>p&&p.lat!=null?`<a class="lk" href="https://www.google.com/maps?q=${p.lat},${p.lng}" target="_blank" rel="noopener" title="${p.lat}, ${p.lng} (±${Math.round(p.acc||0)} m)">\u{1F4CD} Map</a>`:'';
+const locT=p=>p&&p.lat!=null?`${p.lat}, ${p.lng}`:'';
+function attSum(d){const p=d.p||[],first=p[0]||null,closed=p.length>0&&p.length%2===0,last=closed?p[p.length-1]:null,mv=[],ap=d.appr||{};
+for(let i=1;i+1<p.length;i+=2){const n=(i-1)/2,a=(ap.m||{})[n];mv.push({n,o:p[i],i:p[i+1],a,st:aSt(a)})}
+const hrs=closed?(last.t-first.t)/36e5:null,today=!!ATTD&&d.d===ATTD.today,ds=ap.day?aSt(ap.day):'p',full=hrs!=null&&hrs>=HRS,missing=!closed&&!today;
+let s='in';if(closed)s=full||ds==='a'?'ok':'red';else if(!today)s=ds==='a'?'ok':'red';
+const cnt={a:0,p:0,r:0};mv.forEach(m=>cnt[m.st]++);
+return{p,first,last,mv,hrs,s,today,ap,ds,dayOk:ds==='a'&&!full,full,missing,cnt,inside:p.length%2===1}}
+function attLabel(S){if(S.s==='in')return'In office';const t=S.hrs!=null?' \u00B7 '+dur(S.hrs):'';
+if(S.full)return'Full Day'+t;if(S.ds==='a')return'Approved'+t;if(S.ds==='r')return'Rejected'+t;
+return S.missing?'No OUT Recorded \u2014 Approval Pending':'Short'+t+' \u2014 Approval Pending'}
+const attMvSum=S=>S.mv.length?[S.cnt.a&&S.cnt.a+' Approved',S.cnt.p&&S.cnt.p+' Pending',S.cnt.r&&S.cnt.r+' Rejected'].filter(Boolean).join(' \u00B7 '):'No movement';
+function attPend(d){if(!canAp(d))return 0;const S=attSum(d);return(S.s==='red'&&S.ds==='p'?1:0)+S.cnt.p}
+const attPendAll=()=>ATTD?Object.values(ATTD.docs).reduce((n,d)=>n+attPend(d),0):0;
+const attBadge=()=>{const n=attPendAll();return n?` <span class="bdg">${n}</span>`:''};
+const attMine=()=>ATTD&&ATTD.docs[me+'_'+ATTD.today]||null;
+const attNext=()=>{const m=attMine(),n=m?m.p.length:0;return n>=MAXP?null:n%2===0?'in':'out'};
+const attNow=()=>Date.now()+attOff;
+const attPeople=()=>role()==='admin'?[['admin','Admin'],...staff.map(s=>[s.id,s.name])]:[[me,nm(me)+' (me)'],...staff.filter(s=>chain(s.id).includes(me)).map(s=>[s.id,s.name])];
+function attDocs(){if(!ATTD)return[];return Object.values(ATTD.docs).filter(d=>(!AF.e||d.uid===AF.e)&&(!AF.f||d.d>=AF.f)&&(!AF.u||d.d<=AF.u)&&(!AF.p||attPend(d)>0)).sort((a,b)=>b.d.localeCompare(a.d)||(a.name||'').localeCompare(b.name||''))}
+async function attLoad(q){if(attBusy||!me||mc)return;attBusy=true;try{const r=await claude.api({op:'att',uid:me,h:hh(),from:AF.f||''});ATTD=r;attOff=r.now-Date.now();const sg=JSON.stringify(r.docs)+r.today;if(view==='att')render(false);else if(sg!==attSig)bar();attSig=sg}catch(e){if(!q)err(e.message)}attBusy=false}
+function attDlg(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal();const c=$('#attx');if(c)c.onclick=()=>d.close()}
+function attPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no({code:0});navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:20000,maximumAge:0})})}
+const attLocMsg=e=>e&&e.code===1?'Location is turned off or blocked for this website. Please turn on Location (GPS) on your device, allow location access for this site, then press the button again.':'Your location could not be found. Please turn on Location (GPS), move to an open area if needed, and try again.';
+async function attPunch(cat,reason){const b=$('#attgo');if(b){b.disabled=true;b.textContent='Recording\u2026'}
+let pos;try{pos=await attPos()}catch(e){attDlg(`<h3>Location required</h3><p>${esc(attLocMsg(e))}</p><p>Your attendance is recorded together with your location, so it cannot be saved without it.</p><p><button class="btn" id="attx">OK</button></p>`);render(true);return}
+try{const r=await claude.api({op:'punch',uid:me,h:hh(),lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy,cat,reason,exp:attNext()});
+await attLoad(true);render(true);
+attDlg(`<h3>Attendance ${r.k==='in'?'IN':'OUT'} recorded</h3><p><b style="font-size:22px">${tmf(r.t)}</b></p><p class="mut">Server time \u00B7 ${loc(r.e)}</p><p><button class="btn" id="attx">OK</button></p>`)}
+catch(e){await attLoad(true);render(true);attDlg(`<h3>Could not record</h3><p>${esc(e.message)}</p><p><button class="btn" id="attx">OK</button></p>`)}}
+function attGo(){const k=attNext();if(!k)return;
+if(k==='in')return attPunch('','');
+attDlg(`<h3>OUT / Movement</h3><p>Why are you going out?</p><div class="rdo"><label><input type="radio" name="cat" value="end"> <b>Leaving office / End of day</b><small>No reason needed</small></label><label><input type="radio" name="cat" value="personal" checked> <b>Personal movement</b><small>Reason is optional</small></label><label><input type="radio" name="cat" value="official"> <b>Official movement / Traveling</b><small>Reason is required: where and why</small></label></div><textarea id="rsn" maxlength="200" rows="3" placeholder="Reason (optional)" style="width:100%"></textarea><p id="rer" class="er" hidden></p><p><button class="btn" id="rok">Confirm OUT</button> <button class="btn ghost" id="attx" type="button">Cancel</button></p>`);
+const cv=()=>document.querySelector('input[name=cat]:checked').value,sync=()=>{const c=cv(),t=$('#rsn');t.placeholder=c==='official'?'Where are you going and why? (required)':c==='end'?'Not needed':'Reason (optional)';t.disabled=c==='end';if(c==='end')t.value=''};
+document.querySelectorAll('input[name=cat]').forEach(x=>x.onchange=sync);sync();
+$('#rok').onclick=()=>{const c=cv(),r=$('#rsn').value.trim();if(c==='official'&&r.length<3){const e=$('#rer');e.textContent='For an Official Movement, please write where you are going and why.';e.hidden=false;return}$('#dlg').close();attPunch(c,r)}}
+async function attApprove(emp,day,target,dec,why){try{await claude.api({op:'approve',uid:me,h:hh(),emp,d:day,target,dec,why});await attLoad(true);render(true)}catch(e){err(e.message)}}
+function attDecide(emp,day,target,dec){if(dec==='a')return attApprove(emp,day,target,'a');
+attDlg(`<h3>Reject</h3><p>Please write the reason for rejection. It is required.</p><textarea id="rsn" maxlength="300" rows="3" style="width:100%"></textarea><p id="rer" class="er" hidden>Reason is required.</p><p><button class="btn" id="rok">Reject</button> <button class="btn ghost" id="attx" type="button">Cancel</button></p>`);
+$('#rok').onclick=()=>{const w=$('#rsn').value.trim();if(w.length<3){$('#rer').hidden=false;return}$('#dlg').close();attApprove(emp,day,target,'r',w)}}
+const decChip=(a,st)=>st==='p'?'<span class="chp a">Pending</span>':st==='a'?`<span class="chp g">Approved by ${esc(a.name)}</span><small class="mut"> ${fdt(a.t)}</small>`:`<span class="chp r">Rejected by ${esc(a.name)}</span><small class="mut"> ${fdt(a.t)}<br>Reason: ${esc(a.why||'')}</small>`;
+const btns=(d,t,can,st)=>can&&st!=='a'?` <button class="mini" data-ap="${esc(d.uid)}|${d.d}|${t}|a">Approve</button>${st==='p'?` <button class="mini rj" data-ap="${esc(d.uid)}|${d.d}|${t}|r">Reject</button>`:''}`:'';
+const mvTxt=m=>`<b>OUT</b> ${tmf(m.o.t)} ${loc(m.o)} <b>\u2192 IN</b> ${tmf(m.i.t)} ${loc(m.i)} <span class="mut">(away ${dur((m.i.t-m.o.t)/36e5)})</span><br><span class="mut">${CATS[m.o.c]||'Movement'}${m.o.r?' \u2014 '+esc(m.o.r):''}</span>`;
+function attRow(d){const S=attSum(d),ap=S.ap,can=canAp(d);
+const mv=S.mv.length?S.mv.map(m=>`<div class="mvl">${mvTxt(m)}<br>${decChip(m.a,m.st)}${btns(d,m.n,can,m.st)}</div>`).join(''):'<span class="mut">\u2014</span>';
+const lastO=S.last?`${tmf(S.last.t)} ${loc(S.last)}${S.last.r?`<br><span class="mut">${esc(S.last.r)}</span>`:''}`:(S.p.length?'<span class="mut">No OUT yet</span>':'\u2014');
+const cls=S.s==='red'?'rd':S.s==='ok'?'gr':'gy';
+return`<tr class="ar ${cls}"><td>${fd(d.d)}</td><td>${esc(d.sid||'')}</td><td>${esc(d.name||'')}</td><td>${esc(d.des||'')}</td><td>${S.first?`${tmf(S.first.t)} ${loc(S.first)}`:'\u2014'}</td><td class="mvc">${mv}</td><td>${lastO}</td><td><small>${attMvSum(S)}</small></td><td>${S.hrs!=null?dur(S.hrs):'\u2014'}</td><td><span class="chp ${S.s==='red'?'r':S.s==='ok'?'g':'n'}">${attLabel(S)}</span>${ap.day&&!S.full?`<br>${decChip(ap.day,S.ds)}`:''}${S.s==='red'?btns(d,'day',can,S.ds):''}</td></tr>`}
+function attApr(){const L=attDocs().filter(d=>canAp(d)),it=[];
+L.forEach(d=>{const S=attSum(d);S.mv.forEach(m=>{if(m.st==='p')it.push({d,t:m.n,k:'Movement',h:mvTxt(m)})});
+if(S.s==='red'&&S.ds==='p')it.push({d,t:'day',k:S.missing?'No OUT recorded':'Under 8 hours',h:`First IN ${S.first?tmf(S.first.t)+' '+loc(S.first):'\u2014'} \u00B7 Last OUT ${S.last?tmf(S.last.t)+' '+loc(S.last):'<b>not recorded</b>'}${S.hrs!=null?' \u00B7 '+dur(S.hrs):''}`})});
+return`<div class="card"><h3>Waiting for your decision (${it.length})</h3>${it.map(x=>`<div class="apc"><div><b>${esc(x.d.name)}</b> <small class="mut">${esc(x.d.sid||'')} \u00B7 ${esc(x.d.des||'')} \u00B7 ${fd(x.d.d)}</small> <span class="chp a">${x.k}</span></div><div>${x.h}</div><div><button class="mini" data-ap="${esc(x.d.uid)}|${x.d.d}|${x.t}|a">Approve</button> <button class="mini rj" data-ap="${esc(x.d.uid)}|${x.d.d}|${x.t}|r">Reject</button></div></div>`).join('')||'<p class="mut">Nothing is waiting. All clear.</p>'}</div>`}
+function attv(){if(!ATTD){if(!attBusy)attLoad();return'<p class="mut">Loading attendance\u2026</p>'}
+const m=attMine(),k=attNext(),n=m?m.p.length:0,inn=n%2===1,S=m?attSum(m):null,L=attDocs(),pend=attPendAll(),pp=attPeople(),sub=hasSub();if(!sub)AF.tab='rec';
+const stt=!m?'You have not punched in today.':inn?`You are in the office since <b>${tmf(S.first.t)}</b>.`:`You went out at <b>${tmf(m.p[n-1].t)}</b>. Press \u201CBACK IN OFFICE\u201D when you return.`;
+const lb=n>=MAXP?'Daily limit reached':n===0?'ATTENDANCE IN':inn?'OUT / MOVEMENT':'BACK IN OFFICE (IN)';
+const tabs=sub?`<div class="atabs"><button class="atab ${AF.tab==='rec'?'on':''}" data-tab="rec">Attendance records</button><button class="atab ${AF.tab==='apr'?'on':''}" data-tab="apr">APPROVALS${pend?` <span class="bdg">${pend}</span>`:''}</button></div>`:'';
+const top=`<div class="card attc"><div class="atth"><div><h3>Today</h3><p class="clk" id="attclk">${tmf(attNow())}</p><small class="mut">Server time (Asia/Dhaka)</small></div><div class="attm"><p>${stt}</p><p class="mut">${n} of ${MAXP} punches (IN + OUT) used today. Your location is recorded with every punch.</p></div>
+<button class="btn attgo ${k==='out'?'o':'i'}" id="attgo" ${k?'':'disabled'}>${lb}</button></div></div>${tabs}`;
+const flt=`<form id="attf" class="card attfl" onsubmit="return false"><label>Employee<select name="e">${opt([['','All'],...pp],AF.e)}</select></label><label>From<input type="date" name="f" value="${AF.f}"></label><label>To<input type="date" name="u" value="${AF.u}"></label><label class="ck"><input type="checkbox" name="p" ${AF.p?'checked':''}> Needs approval only</label></form>`;
+if(AF.tab==='apr')return top+flt+attApr();
+return top+(pend?`<div class="atwarn">${pend} item${pend>1?'s':''} waiting for your approval.</div>`:'')+flt+`<div class="tw card"><h3>Attendance &amp; Movement history</h3><p class="mut" style="margin-top:0"><span class="chp g">Green</span> full day (8 h or more) or approved \u00B7 <span class="chp r">Red</span> under 8 hours, no OUT, or rejected \u00B7 First IN = Attendance IN, Last OUT = Attendance OUT, in between = Movements.</p>
+<table class="atbl"><tr><th>Date</th><th>Staff ID</th><th>Name</th><th>Designation</th><th>First IN</th><th>Movements (OUT \u2192 IN)</th><th>Last OUT</th><th>Movement summary</th><th>Office duration</th><th>Day Check</th></tr>${L.map(attRow).join('')||'<tr><td colspan="10" class="mut">No records yet.</td></tr>'}</table></div>
+<p><button class="btn" id="atcsv">Download CSV</button> <button class="btn ghost" id="atprt" type="button">Print / Save PDF</button></p>`}
+function attWire(){const b=$('#attgo');if(b)b.onclick=attGo;
+const f=$('#attf');if(f){const rd=()=>{AF={e:f.e.value,f:f.f.value,u:f.u.value,p:f.p.checked};render(true)};f.querySelectorAll('select,input').forEach(x=>x.onchange=()=>{const o=AF.f;rd();if(AF.f!==o)attLoad(true)})}
+document.querySelectorAll('[data-ap]').forEach(x=>x.onclick=()=>{const[a,b,c,e]=x.dataset.ap.split('|');attDecide(a,b,c==='day'?'day':+c,e)});
+document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{AF.tab=x.dataset.tab;render(true)});
+const pr=$('#atprt');if(pr)pr.onclick=()=>window.print();
+const c=$('#atcsv');if(c)c.onclick=async()=>{const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',mp=x=>x?`https://www.google.com/maps?q=${x.lat},${x.lng}`:'',H=['Date','Staff ID','Employee Name','Designation','First IN Time','First IN Location','First IN Map','Movements (OUT time/location, type, reason, IN time/location, away time, status)','Last OUT Time','Last OUT Location','Last OUT Map','Total Movements','Approved Movements','Pending Movements','Rejected Movements','Total Office Duration','Day Check','Approval Status','Approved/Rejected By','Decision Date & Time','Rejection Reason'],rows=[H];
+attDocs().forEach(d=>{const S=attSum(d),a=S.ap.day,ds=S.full?'Not required (full day)':S.s==='in'?'In office':S.ds==='a'?'Approved':S.ds==='r'?'Rejected':'Pending';
+rows.push([d.d,d.sid,d.name,d.des,S.first?tmf(S.first.t):'',locT(S.first),mp(S.first),S.mv.map(m=>`OUT ${tmf(m.o.t)} (${locT(m.o)}) ${CATS[m.o.c]||''} reason: ${m.o.r||'-'} -> IN ${tmf(m.i.t)} (${locT(m.i)}) away ${dur((m.i.t-m.o.t)/36e5)} [${m.st==='a'?'Approved by '+m.a.name:m.st==='r'?'Rejected by '+m.a.name+': '+m.a.why:'Pending'}]`).join(' || '),S.last?tmf(S.last.t):'',locT(S.last),mp(S.last),S.mv.length,S.cnt.a,S.cnt.p,S.cnt.r,S.hrs!=null?dur(S.hrs):'',attLabel(S),ds,a&&!S.full?a.name:'',a&&!S.full?fdt(a.t):'',a&&a.st==='r'?a.why:''])});
+rows.push([],['Powered By : @ Md Tofael Hossain | +880 1754-808001 | +880 1790-514235']);
+try{const dl=await claude.use('downloads');await dl.save({filename:'vor-global-attendance.csv',data:rows.map(r=>r.map(q).join(',')).join('\n')})}catch(e){err('Download is not available in this view.')}}
+clearInterval(attTick);attTick=setInterval(()=>{const e=$('#attclk');if(e)e.textContent=tmf(attNow());else clearInterval(attTick)},1000)}
+setInterval(()=>{if(me&&!document.hidden&&!mc)attLoad(true)},45000);
+
 function render(force){if(!db)return;if(!force&&document.activeElement?.closest?.('#pv form'))return;if(mc)view='pw';if(!view)view=(tabs()[0]||[''])[0];bar();const pv=$('#pv'),r=role();
 if(!(ok.s&&ok.t&&ok.n)){pv.innerHTML='<p class="mut">Loading shared data…</p>';return}
 if(!r){loginUI();return}
-pv.innerHTML=({dash,new:nw,staff:st,rep,al,pw:pwv,mp:mpv})[view]?.()||''; wire()}
+if(!ATTD&&!attBusy&&!mc)attLoad(true);
+pv.innerHTML=({dash,new:nw,staff:st,rep,al,pw:pwv,mp:mpv,att:attv})[view]?.()||''; wire();if(view==='att')attWire()}
 const fd=d=>{if(!d)return'\u2014';const x=new Date(d+'T00:00:00');return`${String(x.getDate()).padStart(2,'0')} ${x.toLocaleDateString('en-GB',{month:'short'})} ${x.getFullYear()}`};
 function remParse(t){const a=[],b=[],an=nm(t.assignee);(t.remark||'').split('\n').forEach(l=>{const m=l.match(/^(R\d+)\.\s([\s\S]*)\s\(([^()]*),\s*([^,()]*)\)$/);if(!m)return;(m[3]===an?a:b).push({k:m[1],x:m[2]})});return{a:a.pop(),b:b.pop()}}
 function dash(){const A=vis(),dn=t=>t.status==='Completed'||t.status==='Closed',L=A.filter(t=>(!F.a||t.assignee===F.a)&&(!F.s||t.status===F.s)&&(!F.p||t.pri===F.p)&&(!F.f||t.assigned>=F.f)&&(!F.u||t.assigned<=F.u)).sort((a,b)=>(dn(a)?1:0)-(dn(b)?1:0)||(a.assigned||'').localeCompare(b.assigned||'')||String(a.no).localeCompare(String(b.no),undefined,{numeric:true}));
@@ -591,7 +719,7 @@ function al(){const N=notes.filter(n=>n.to===me&&!n.read).sort((a,b)=>b.t-a.t);r
 function wire(){document.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{F[e.dataset.f]=e.value;render(true)});document.querySelectorAll('tr[data-t]').forEach(r=>r.onclick=e=>{if(e.target.closest('select'))return;openT(r.dataset.t)});document.querySelectorAll('[data-q]').forEach(x=>x.onchange=()=>quick(x.dataset.q,x.value));
 document.querySelectorAll('[data-re]').forEach(e=>e.onchange=()=>save(()=>db.doc('staff/'+e.dataset.re).update({sup:e.value})));
 document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>newPw(b.dataset.rp));document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>newPw(b.dataset.wa));
-const pf=$('#pf');if(pf)pf.onsubmit=e=>{e.preventDefault();const f=new FormData(pf),a=f.get('a');if(a!==f.get('b'))return err('The two passwords do not match.');if(!okpw(a))return err('Use at least 8 characters with letters, numbers and a special character.');save(async()=>{await db.doc('cred/'+me).set({h:await hp(me,a),t:Date.now()});mc=false;try{sessionStorage.setItem('vg_mc','')}catch(x){}msg='';view='';render(true);$('#dlg').innerHTML='<h3>Password updated</h3><p>Use your new password the next time you sign in.</p><p><button class="btn" id="cx">OK</button></p>';$('#dlg').showModal();$('#cx').onclick=()=>$('#dlg').close()})};
+const pf=$('#pf');if(pf)pf.onsubmit=e=>{e.preventDefault();const f=new FormData(pf),a=f.get('a');if(a!==f.get('b'))return err('The two passwords do not match.');if(!okpw(a))return err('Use at least 8 characters with letters, numbers and a special character.');save(async()=>{await db.doc('cred/'+me).set({h:await hp(me,a),t:Date.now()});mc=false;try{sessionStorage.setItem('vg_h',await hp(me,a));sessionStorage.setItem('vg_mc','')}catch(x){}msg='';view='';render(true);$('#dlg').innerHTML='<h3>Password updated</h3><p>Use your new password the next time you sign in.</p><p><button class="btn" id="cx">OK</button></p>';$('#dlg').showModal();$('#cx').onclick=()=>$('#dlg').close()})};
 const rs=document.querySelector('#sf [name=r]');if(rs)rs.onchange=()=>{document.querySelector('#sf [name=s]').innerHTML=opt([['','—'],...rto(rs.value)],'')};
 const mp=$('#mp');if(mp)mp.onsubmit=e=>{e.preventDefault();const f=new FormData(mp),g=k=>String(f.get(k)||'').trim();save(async()=>{let pic=(staff.find(x=>x.id===me)||{}).pic||'';const fl=f.get('pf');if(fl&&fl.size)pic=await upPic(fl);await db.doc('prof/'+me).set({name:g('n'),email:g('e'),des:g('d'),ph:g('p'),pic});$('#dlg').innerHTML='<h3>Profile saved</h3><p><button class="btn" id="cx">OK</button></p>';$('#dlg').showModal();$('#cx').onclick=()=>$('#dlg').close()})};
 document.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>newPw(b.dataset.np));document.querySelectorAll('[data-ot]').forEach(a=>a.onclick=e=>{e.preventDefault();const nn=notes.find(x=>x.id===a.dataset.nid);if(nn&&!nn.read)db.doc('notes/'+nn.id).update({read:true}).catch(()=>{});openT(a.dataset.ot)});
@@ -605,9 +733,9 @@ const okpw=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test
 async function login(id,pw){if(Date.now()<lock)throw new Error('Too many attempts. Please wait 30 seconds.');
 if(id==='admin'){await claude.adminSignIn(pw);admin=true;me='admin';mc=false;try{sessionStorage.setItem('vg_me','admin');sessionStorage.setItem('vg_mc','')}catch(e){}return}
 if(id!=='admin'&&!staff.find(x=>x.id===id))throw new Error('Staff ID or User Name not found. Please check it, or ask the admin to add it.');
-const d=await db.doc('cred/'+id).get();let good,def=false;if(d.exists){good=(await hp(id,pw))===d.data().h;def=!!d.data().tmp}else{throw new Error('No password has been issued to you yet. Please ask the admin to send you one.')}
+const d=await db.doc('cred/'+id).get();let good,def=false,hh1='';if(d.exists){hh1=await hp(id,pw);good=hh1===d.data().h;def=!!d.data().tmp}else{throw new Error('No password has been issued to you yet. Please ask the admin to send you one.')}
 if(!good){if(++fails>=5){lock=Date.now()+30000;fails=0}throw new Error('Incorrect password.')}
-fails=0;me=id;mc=def;try{sessionStorage.setItem('vg_me',id);sessionStorage.setItem('vg_mc',def?'1':'')}catch(e){}}
+fails=0;me=id;mc=def;try{sessionStorage.setItem('vg_h',hh1);sessionStorage.setItem('vg_me',id);sessionStorage.setItem('vg_mc',def?'1':'')}catch(e){}}
 function loginUI(){if(fp){fpUI();return}const o=[['','Select your name…'],...(admin?[['admin','Admin (owner or editor)']]:[]),...staff.map(s=>[s.id,s.name+' ('+s.role+')'])];
 $('#pv').innerHTML=`<form id="lf" class="card" style="max-width:440px"><h3>Team Portal sign in</h3>${o.length<2?'<p class="mut">No team has been set up yet. The admin adds Supervisors and Team members first.</p>':''}<label>Staff ID or User Name<input name="u" autocomplete="username"></label><label>Password<input type="password" name="pw" autocomplete="current-password"></label><p class="mut">Use the password your admin sent you by WhatsApp or email. You will be asked to set your own after the first sign-in.</p><button class="btn">Sign in</button> <button type="button" class="btn" id="fp" style="background:var(--bd);color:var(--fg)">Forgot password?</button></form>`;
 $('#fp').onclick=fpUI;$('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await login(findS(f.get('u')),f.get('pw')||'');msg='';view='';render(true)}catch(x){err(x.message||'Sign in failed.')}}}
