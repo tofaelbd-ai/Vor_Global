@@ -13,6 +13,14 @@ async function redis(...cmd) {
 // ---- Attendance & Movement: the server stamps the time (device clocks are never used) ----
 const BD = 6 * 3600e3, dayOf = t => new Date(t + BD).toISOString().slice(0, 10);
 const trim = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+// Address from coordinates (OpenStreetMap Nominatim, free, no key). Never blocks a punch: on any failure the address stays empty.
+async function addr(lat, lng) {
+  try {
+    const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&accept-language=en&lat=' + lat + '&lon=' + lng,
+      { headers: { 'User-Agent': 'VorGlobalPortal/1.0 (https://vorglobal.vercel.app)' }, signal: AbortSignal.timeout(4000) });
+    const j = await r.json(); return trim(j.display_name, 200);
+  } catch (e) { return ''; }
+}
 async function loadAll() {
   const a = await redis('HGETALL', 'vg'), staff = {}, att = {}, cred = {};
   for (let i = 0; i < a.length; i += 2) {
@@ -86,6 +94,7 @@ module.exports = async (req, res) => {
           if (c === 'official' && r.length < 3) { await rel(); return out(400, { error: 'For an Official Movement, please write where you are going and why.' }); }
           e.c = c; if (r) e.r = r;
         }
+        e.ad = await addr(e.lat, e.lng);
         d.p.push(e);
         if (d.appr) delete d.appr.day; // times changed: any earlier day approval is cancelled and recalculated
         await redis('HSET', 'vg', 'att/' + key, JSON.stringify(d));

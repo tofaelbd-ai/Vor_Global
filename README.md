@@ -52,3 +52,4 @@ Every signed-in person (staff, supervisor, MD, Admin) has an **ATTENDANCE / MOVE
 - Every movement (OUT then IN) is Pending until approved or rejected (rejection needs a written reason) by the supervisor chain, MD or Admin.
 - Under 8 hours or no OUT = Red until approved; a new punch cancels an earlier day approval and recalculates.
 - Supervisors, MD and Admin get an APPROVALS tab. CSV and print include approved/pending/rejected counts and decisions.
+- Each punch also saves a street address (OpenStreetMap Nominatim, free, no key); if that service is down the punch still saves with the Map link only.
