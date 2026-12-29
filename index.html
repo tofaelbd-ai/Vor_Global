@@ -316,12 +316,31 @@ html[data-theme=dark] .org em,html[data-theme=dark] .org h3{color:var(--oc,var(-
 #slc .gd button{width:11px;height:11px;border-radius:6px;border:0;background:var(--bd);cursor:pointer;padding:0;transition:width .2s,background .2s}
 #slc .gd button.on{width:28px;background:var(--gold)}
 
+/* ===== v10: footer credit, Logout visibility ===== */
+footer{flex-wrap:wrap;row-gap:4px;height:auto;min-height:50px;padding-top:10px;padding-bottom:10px}
+.pw{flex:1 1 100%;text-align:center;font-size:12px;letter-spacing:.2px;opacity:.78;color:inherit}
+@media(max-width:700px){footer .cp{display:none}.pw{font-size:11px;line-height:1.5}}
+.pwp{margin:26px 0 0;padding-top:12px;border-top:1px solid var(--bd);color:var(--mut);opacity:.85}
+@media print{.pwp{display:block!important;color:#444;border-top:1px solid #999}}
+.pbtn button[data-so]{background:#c0392b;border:2px solid #c0392b;color:#fff;font-weight:800;font-size:1rem;padding:.55em 1.2em;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px #c0392b55}
+.pbtn button[data-so]::before{content:"\23FB\00a0"}
+.pbtn button[data-so]:hover{background:#a52f23;border-color:#a52f23}
+#nlo{margin-left:6px;flex:none;background:#c0392b;color:#fff;border:2px solid #fff;border-radius:999px;font-weight:800;font-size:.95rem;padding:7px 16px;cursor:pointer;white-space:nowrap}
+#nlo[hidden]{display:none}#nlo:hover{background:#a52f23}
+nav .brand,nav .brand b{white-space:nowrap}
+html.in nav .nl a{padding:8px 7px;font-size:.9rem}
+html.in nav .brand b{font-size:1rem;letter-spacing:.5px}
+html.in #nlo{padding:6px 12px;font-size:.88rem}
+@media(max-width:480px){nav .brand b{font-size:.85rem;letter-spacing:.3px}html.in nav .brand b{font-size:.78rem;letter-spacing:0}nav .brand img{height:34px}#nlo,html.in #nlo{padding:5px 9px;font-size:.78rem;margin-left:2px}#tm{width:36px;height:36px;margin-left:4px;font-size:19px}}
+.nw{white-space:nowrap}
+
 </style><script>try{var t=localStorage.getItem("vg_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script><script src="backend.js"></script></head><body>
 <nav>
   <a class="brand" href="#home" aria-label="Vor Global home"><img class="vlogo" src="logo.png" alt="Vor Global logo"><b>VOR GLOBAL</b></a>
   <div class="nl" id="nl">
     <a href="#home">Home</a><a href="#about">About</a><a href="#real-estate">Real Estate</a><a href="#trading">Trading</a><a href="#homeo">Homeo</a><a href="#foundation">Foundation</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a class="tp" href="#portal">Team Portal</a>
   </div>
+  <button id="nlo" type="button" hidden>⏻ Logout</button>
   <button id="tm" type="button" aria-label="Switch to dark mode" title="Dark / Light mode">☾</button>
   <button id="mb" aria-label="Open menu" aria-expanded="false">☰</button>
 </nav>
@@ -503,7 +522,7 @@ html[data-theme=dark] .org em,html[data-theme=dark] .org h3{color:var(--oc,var(-
 </section>
 
 <!-- ============ TEAM PORTAL ============ -->
-<section class="pg" id="portal" aria-label="Team Portal"><div class="wrap wide"><h2>Team Portal</h2><div id="bar"></div><div id="pv"><p class="mut">Loading the portal…</p></div></div></section>
+<section class="pg" id="portal" aria-label="Team Portal"><div class="wrap wide"><h2>Team Portal</h2><div id="bar"></div><div id="pv"><p class="mut">Loading the portal…</p></div><p class="pw pwp"><span class="nw">Powered By : @ Md Tofael Hossain</span> <span class="nw">| +880 1754-808001</span> <span class="nw">| +880 1790-514235</span></p></div></section>
 
 </main>
 
@@ -512,6 +531,7 @@ html[data-theme=dark] .org em,html[data-theme=dark] .org h3{color:var(--oc,var(-
 <footer>
   <span class="cp">© Vor Global · Rooted in trust, reaching the world</span>
   <span class="cp r">ভোর গ্লোবাল</span>
+  <span class="pw"><span class="nw">Powered By : @ Md Tofael Hossain</span> <span class="nw">| +880 1754-808001</span> <span class="nw">| +880 1790-514235</span></span>
 </footer>
 
 <script>
@@ -566,7 +586,7 @@ return`<div class="cards"><div><b>${L.length}</b>Total</div><div><b>${c('Pending
 <div class="grid" style="margin-top:14px"><div class="card"><h3>Status</h3>${bars(TS.map(x=>[x,c(x)]))}</div><div class="card"><h3>Aging of open tasks</h3>${bars(B)}</div></div>
 <div class="tw card" style="margin-top:14px"><h3>Workload and performance</h3><table><tr><th>Member</th><th>Assigned</th><th>Completed</th><th>Avg age (open)</th><th>Overdue</th></tr>${ppl.map(p=>{const m=L.filter(t=>t.assignee===p.id),o=m.filter(open);return`<tr><td>${esc(p.name)}</td><td>${m.length}</td><td>${m.filter(t=>t.status==='Completed').length}</td><td>${o.length?Math.round(o.reduce((s,t)=>s+age(t),0)/o.length):0}d</td><td>${m.filter(od).length}</td></tr>`}).join('')}</table></div>
 <div class="tw card" style="margin-top:14px"><h3>All remarks</h3><table><tr><th>Task</th><th>Assignee</th><th>Remarks</th></tr>${L.filter(t=>t.remark).map(t=>`<tr><td>${esc(t.no)} ${esc(t.title)}</td><td>${esc(nm(t.assignee))}</td><td style="white-space:pre-wrap;min-width:260px">${esc(t.remark)}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">No remarks yet.</td></tr>'}</table></div>
-<p><button class="btn" id="csv">Download CSV</button> <span class="mut">To print, use the artifact’s Export → PDF.</span></p>`}
+<p><button class="btn" id="csv">Download CSV</button> <button class="btn ghost" id="prt" type="button">Print / Save PDF</button></p>`}
 function al(){const N=notes.filter(n=>n.to===me&&!n.read).sort((a,b)=>b.t-a.t);return`<p><button class="btn" id="mar">Mark all as read</button></p><div class="feed">${N.map(n=>`<div class="${n.read?'':'un'}">${lk(n)}<br><small class="mut">${new Date(n.t).toLocaleString()}</small></div>`).join('')||'<p class="mut">No new alerts.</p>'}</div>`}
 function wire(){document.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{F[e.dataset.f]=e.value;render(true)});document.querySelectorAll('tr[data-t]').forEach(r=>r.onclick=e=>{if(e.target.closest('select'))return;openT(r.dataset.t)});document.querySelectorAll('[data-q]').forEach(x=>x.onchange=()=>quick(x.dataset.q,x.value));
 document.querySelectorAll('[data-re]').forEach(e=>e.onchange=()=>save(()=>db.doc('staff/'+e.dataset.re).update({sup:e.value})));
@@ -579,7 +599,7 @@ document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editS(b.dataset.
 const nf=$('#nf');if(nf)nf.onsubmit=e=>{e.preventDefault();const f=new FormData(nf),who=f.getAll('as');if(!who.length){err('Select at least one person.');return}save(async()=>{const base=tasks.length;for(const[k,as]of who.entries()){const n='T-'+String(base+k+1).padStart(3,'0'),tid='t'+Date.now()+k;await db.doc('tasks/'+tid).set({no:n,title:f.get('title'),desc:f.get('desc'),cat:f.get('cat'),assignee:as,pri:f.get('pri'),status:'Pending',pct:0,assigned:td(),due:f.get('due'),remark:'',hist:[{t:Date.now(),by:nm(me)||'Admin',txt:'Created and assigned to '+nm(as)}]});await note(as,`New task ${n}: ${f.get('title')}`,tid)}nf.reset();$('#dlg').innerHTML='<h3>Task assigned successfully</h3><p>The task was created and the assignee has been notified.</p><p><button class="btn" id="cx">OK</button></p>';$('#dlg').showModal();$('#cx').onclick=()=>$('#dlg').close()})};
 const sf=$('#sf');if(sf)sf.onsubmit=e=>{e.preventDefault();const f=new FormData(sf);const dup=idDup(f.get('vgsid'),f.get('un'),'');if(dup)return err(dup);if(!f.get('g'))return err('Please choose the gender (Male or Female).');if(f.get('r')!=='md'&&!f.get('s'))return err('Every staff member must report to someone. Choose who this person reports to.');save(async()=>{let pic='';const fl=f.get('pf');if(fl&&fl.size)pic=await upPic(fl);const nid='s'+Date.now(),pw=gen(),rec={name:f.get('n'),email:f.get('e'),g:f.get('g'),des:f.get('d'),ph:f.get('p'),pic,sid:String(f.get('vgsid')).trim(),un:String(f.get('un')).trim(),role:f.get('r'),sup:f.get('r')==='md'?'admin':f.get('s')};await db.doc('staff/'+nid).set(rec);await db.doc('cred/'+nid).set({h:await hp(nid,pw),t:Date.now(),tmp:true});if(!staff.find(x=>x.id===nid)){rawS=[...rawS,{id:nid,...rec}];mix()}sf.reset();msg='';render(true);pwShow(rec,pw,'Staff added successfully',rec.name+' is now in the list. An auto-generated 10-character password was created.')})};
 const m=$('#mar');if(m)m.onclick=()=>save(async()=>{for(const n of notes.filter(n=>n.to===me&&!n.read))await db.doc('notes/'+n.id).update({read:true})});
-const c=$('#csv');if(c)c.onclick=async()=>{const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',rows=[['ID','Title','Assignee','Category','Priority','Status','Progress %','Assigned','Due','Age (days)','Overdue','Remarks'],...vis().map(t=>[t.no,t.title,nm(t.assignee),t.cat,t.pri,t.status,t.pct||0,t.assigned,t.due,age(t),od(t)?'Yes':'No',(t.remark||'').replace(/\n/g,' | ')])];try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'vor-global-task-report.csv',data:rows.map(r=>r.map(q).join(',')).join('\n')})}catch(e){err('Download is not available in this view.')}}}
+const pr=$('#prt');if(pr)pr.onclick=()=>window.print();const c=$('#csv');if(c)c.onclick=async()=>{const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',rows=[['ID','Title','Assignee','Category','Priority','Status','Progress %','Assigned','Due','Age (days)','Overdue','Remarks'],...vis().map(t=>[t.no,t.title,nm(t.assignee),t.cat,t.pri,t.status,t.pct||0,t.assigned,t.due,age(t),od(t)?'Yes':'No',(t.remark||'').replace(/\n/g,' | ')])];try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'vor-global-task-report.csv',data:rows.concat([[],['Powered By : @ Md Tofael Hossain | +880 1754-808001 | +880 1790-514235']]).map(r=>r.map(q).join(',')).join('\n')})}catch(e){err('Download is not available in this view.')}}}
 async function hp(id,pw){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('vorglobal:'+id),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const okpw=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test(p);
 async function login(id,pw){if(Date.now()<lock)throw new Error('Too many attempts. Please wait 30 seconds.');
@@ -717,6 +737,15 @@ sub('staff','s',a=>{rawS=a;mix()});sub('prof','p',a=>{profs=Object.fromEntries(a
     s.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(idx + (dx < 0 ? 1 : -1)); restart(); } }, { passive: true });
     new MutationObserver(build).observe(s, { childList: true });
     build(); restart();
+  })();
+
+  // Logout shortcut in the top bar (visible only while signed in to the Team Portal)
+  (function () {
+    var b = document.getElementById('nlo'); if (!b) return;
+    function signed() { try { return !!sessionStorage.getItem('vg_me'); } catch (e) { return false; } }
+    function paint() { var s = signed(); b.hidden = !s; document.documentElement.classList.toggle('in', s); }
+    b.addEventListener('click', function () { var so = document.querySelector('#bar [data-so]'); if (so) so.click(); else { try { ['vg_me', 'vg_mc', 'vg_admin'].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (e) {} location.reload(); } setTimeout(paint, 300); });
+    setInterval(paint, 700); paint();
   })();
 
   // Light / Dark mode (light is the default; the choice is remembered on this device)
