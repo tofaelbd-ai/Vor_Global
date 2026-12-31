@@ -58,5 +58,6 @@ Every signed-in person (staff, supervisor, MD, Admin) has an **ATTENDANCE / MOVE
 - Shown on every website open from 31 Dec 2026 to 4 Jan 2027 (Bangladesh date). It switches itself off from 5 Jan. Visitors enter with "Enter Vor Global", "Skip" or Escape.
 - Not shown for the Team Portal link (#portal). Add ?ny=0 to hide it or ?ny=1 to force it (for testing).
 - Files: ny2027/ (ny2027.css, ny2027.js, piano.mp3, fonts). Soft piano music starts after the visitor's first tap (browsers require this) and has an on/off button.
-- Archive for reference after the campaign: ny2027/archive/ is a hub page with three items: the web animation (greeting.html), the PNG image and the MP4 animation. It is linked from the site footer ("New Year 2027 Archive") and opens at /ny2027/archive/.
+- Archive (admin only): shown as an "Archive" page after Contact once the admin is signed in. Its files live in api/_files/ and are served only by /api/file to the signed-in admin. To add another archive item, add its file as a base64 module in api/_files/ and one entry in api/_files/manifest.js (ARCHIVE list).
+- User Guide: the "User Guide" button in the top menu appears only after a staff member or the admin signs in. Both the guide text and the PDF are private (api/_files/guide_html.js, guide.js) and are served only by /api/file. Rebuild the guide with `python3 _src/build_guide.py` (needs the Noto Sans Bengali fonts); the text lives in _src/guide_body.html.
 - To reuse next year, change the two dates in the small script inside index.html's head (search for "ny-on").
