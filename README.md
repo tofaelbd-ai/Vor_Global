@@ -58,5 +58,5 @@ Every signed-in person (staff, supervisor, MD, Admin) has an **ATTENDANCE / MOVE
 - Shown on every website open from 31 Dec 2026 to 4 Jan 2027 (Bangladesh date). It switches itself off from 5 Jan. Visitors enter with "Enter Vor Global", "Skip" or Escape.
 - Not shown for the Team Portal link (#portal). Add ?ny=0 to hide it or ?ny=1 to force it (for testing).
 - Files: ny2027/ (ny2027.css, ny2027.js, piano.mp3, fonts). Soft piano music starts after the visitor's first tap (browsers require this) and has an on/off button.
-- Archive for reference after the campaign: ny2027/archive/ has the full celebration page, the WhatsApp image (JPG) and the WhatsApp video (MP4). Open /ny2027/archive/ on the site.
+- Archive for reference after the campaign: ny2027/archive/ is a hub page with three items: the web animation (greeting.html), the PNG image and the MP4 animation. It is linked from the site footer ("New Year 2027 Archive") and opens at /ny2027/archive/.
 - To reuse next year, change the two dates in the small script inside index.html's head (search for "ny-on").
