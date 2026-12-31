@@ -1,0 +1,102 @@
+@font-face{font-family:'NYPlayfair';font-weight:700;font-style:normal;font-display:swap;src:url(playfair-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'NYPlayfair';font-weight:900;font-style:normal;font-display:swap;src:url(playfair-display-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'NYPlayfair';font-weight:700;font-style:italic;font-display:swap;src:url(playfair-display-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:'NYInter';font-weight:400;font-style:normal;font-display:swap;src:url(inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'NYInter';font-weight:600;font-style:normal;font-display:swap;src:url(inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'NYInter';font-weight:700;font-style:normal;font-display:swap;src:url(inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'NYBengali';font-weight:600;font-style:normal;font-display:swap;src:url(noto-sans-bengali-bengali-600-normal.woff2) format('woff2')}
+#ny{--g1:#fff3c4;--g2:#ffe08a;--g3:#f2c24a;--g4:#a8761a;--ink:#ffffff}
+#ny,#ny *{box-sizing:border-box}
+#ny /* demo page behind the overlay: stands in for the real homepage */
+.demo{min-height:100%;display:grid;place-items:center;background:#eef8f0;color:#0d2b1d;text-align:center;padding:24px}
+#ny{display:none;position:fixed;inset:0;z-index:99999;overflow:hidden;color:var(--ink);
+ background:radial-gradient(125% 95% at 50% 30%,#8fcbf2 0%,#4f9ddc 40%,#2467ac 100%);transition:opacity .9s ease,visibility .9s}
+html.ny-on #ny{display:block}html.ny-on{overflow:hidden}#ny.out{opacity:0;visibility:hidden;pointer-events:none}
+#ny #nyFx{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ny .glow{position:absolute;left:50%;top:44%;width:min(120vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,rgba(255,244,200,.34) 0%,rgba(255,236,170,.10) 38%,transparent 68%);opacity:0;transition:opacity 2s}
+#ny.s2 .glow,#ny.final .glow{opacity:1}
+#ny .rays{position:absolute;left:50%;top:44%;width:190vmax;height:190vmax;transform:translate(-50%,-50%);opacity:0;transition:opacity 2.5s;
+ background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 4deg,transparent 4deg 16deg);
+ -webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);animation:nyspin 90s linear infinite}
+#ny.s2 .rays,#ny.final .rays{opacity:.55}
+@keyframes nyspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#ny .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(10,45,100,.38) 100%);pointer-events:none}
+#ny .stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 6vw;gap:clamp(8px,2vh,22px);text-shadow:0 2px 12px rgba(8,45,100,.55)}
+#ny .brand{display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(-12px);transition:all 1.2s ease}
+#ny .plate{width:clamp(54px,7vw,76px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(246,215,122,.7),0 8px 30px rgba(0,0,0,.35)}
+#ny .plate img{width:68%;height:auto;display:block}
+#ny .bn{font-family:'NYPlayfair',Georgia,serif;font-weight:700;font-size:clamp(24px,3.2vw,36px);letter-spacing:.04em;color:#fff}
+#ny .bn small{display:block;font:600 clamp(10.5px,1.3vw,14px)/1.4 NYInter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#fff}
+#ny .hny{font:700 clamp(16px,2.8vw,28px)/1 NYInter,sans-serif;letter-spacing:.55em;text-transform:uppercase;color:#fff;padding-left:.55em;opacity:0;transform:translateY(10px);transition:all 1.2s ease .25s}
+#ny.s1 .brand,#ny.s1 .hny,#ny.final .brand,#ny.final .hny{opacity:1;transform:none}
+#ny /* 3D 2027 */
+.yr{perspective:1100px;margin:clamp(2px,1vh,10px) 0}
+#ny .sway{transform-style:preserve-3d;animation:nysway 7s ease-in-out infinite alternate}
+@keyframes nysway{from{transform:rotateY(-9deg)}to{transform:rotateY(9deg)}}
+#ny .yr-in{display:flex;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out}
+#ny .d{position:relative;display:block;transform-style:preserve-3d;font-family:'NYPlayfair',Georgia,serif;font-weight:900;
+ font-size:min(31vw,38vh,330px);line-height:1;margin:0 -.015em;opacity:0;transform:rotateY(-110deg) translateZ(-260px) scale(.6)}
+#ny.s2 .d,#ny.final .d{animation:nyflip 1.3s cubic-bezier(.2,.85,.25,1) forwards;animation-delay:calc(var(--i)*.28s)}
+#ny.final .d{animation-duration:.01s;animation-delay:0s}
+@keyframes nyflip{0%{opacity:0;transform:rotateY(-110deg) translateZ(-260px) scale(.6)}35%{opacity:1}100%{opacity:1;transform:none}}
+#ny .d u{visibility:hidden;text-decoration:none}
+#ny .d i,#ny .d b{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+#ny .d i{transform:translateZ(0)}
+#ny .d b{text-shadow:none;font-weight:900;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%) -150% 0/250% 100% no-repeat,
+ linear-gradient(180deg,#fff7d1 0%,#f6d77a 24%,#d9a93b 52%,#a8761a 74%,#f4d36e 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;transform:translateZ(14px)}
+#ny.s3 .d b{animation:nyshine 3.8s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@keyframes nyshine{0%,55%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
+#ny .rule{width:min(240px,50vw);height:2px;background:linear-gradient(90deg,transparent,var(--g2),transparent);opacity:0;transform:scaleX(.2);transition:all 1.2s ease}
+#ny .msg{font:italic 700 clamp(20px,3vw,36px)/1.45 'NYPlayfair',Georgia,serif;max-width:min(920px,90vw);margin:0;opacity:0;transform:translateY(14px);transition:all 1.3s ease .15s;color:#fff;text-wrap:balance}
+#ny .bn2{font:600 clamp(19px,2.6vw,30px)/1.4 'NYBengali',NYInter,sans-serif;color:#fff;margin:0;opacity:0;transition:opacity 1.3s ease .5s}
+#ny .orgs{font:600 clamp(11px,1.45vw,16px)/1.7 NYInter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin:0;opacity:0;transition:opacity 1.3s ease .8s}
+#ny .orgs{display:flex;flex-wrap:wrap;justify-content:center;row-gap:2px}
+#ny .orgs span{white-space:nowrap}
+#ny .orgs i{color:var(--g2);font-style:normal;margin:0 .6em}
+#ny .site{display:none}
+#ny.s3 .rule,#ny.final .rule{opacity:1;transform:none}
+#ny.s3 .msg,#ny.final .msg{opacity:1;transform:none}
+#ny.s3 .bn2,#ny.s3 .orgs,#ny.final .bn2,#ny.final .orgs{opacity:1}
+#ny .btns{display:flex;justify-content:center;gap:12px;opacity:0;transition:opacity 1s;margin-top:clamp(4px,1.5vh,16px);min-height:46px}
+#ny.s4 .btns{opacity:1}
+#ny button{font:700 17px/1 NYInter,sans-serif;letter-spacing:.08em;cursor:pointer;border-radius:999px;padding:17px 34px;text-shadow:none;border:1.5px solid var(--g2);transition:transform .2s,background .2s}
+#ny #nyEnter{background:linear-gradient(180deg,#ffe99a,#e0a928);color:#0d2b1d;box-shadow:0 8px 28px rgba(217,169,59,.35)}
+#ny #nyEnter:hover{transform:translateY(-2px)}
+#ny .ghost{background:transparent;color:#fff}
+#ny .ghost:hover{background:rgba(246,215,122,.12)}
+#ny #nySkip{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;z-index:3;padding:10px 20px;font-size:14px;color:#fff;border-color:#fff;background:rgba(255,255,255,.12)}
+#ny #nySnd{position:absolute;top:max(14px,env(safe-area-inset-top));right:104px;z-index:3;padding:10px 18px;font-size:14px;color:#fff;border-color:#fff;background:rgba(255,255,255,.12)}
+#ny #nySnd.hint{animation:nypulse 1.6s ease-in-out infinite}
+@keyframes nypulse{50%{box-shadow:0 0 0 8px rgba(255,255,255,.18)}}
+@media (max-width:600px){#ny #nySnd{top:62px;right:16px;padding:9px 16px}
+#ny .hny{letter-spacing:.34em}
+#ny .orgs{letter-spacing:.08em}
+#ny .btns{flex-direction:column;align-items:center}
+}
+@media (max-height:520px) and (orientation:landscape){#ny .msg{font-size:15px}
+#ny .orgs,#ny .bn2{display:none}
+#ny .d{font-size:min(20vw,38vh,200px)}
+}
+#ny .mid{display:flex;flex-direction:column;align-items:center;gap:inherit}
+#ny .stage .mid{gap:clamp(8px,2vh,22px);text-shadow:0 2px 12px rgba(8,45,100,.55)}
+@media (prefers-reduced-motion:reduce){#ny .sway,#ny .rays{animation:none}
+#ny.s3 .d b{animation:none}
+}
+#ny button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#ny button:focus:not(:focus-visible){outline:none}
+@media(max-width:600px){#ny .bn small{letter-spacing:.14em}}
+
+/* logo block: left side, vertically centred (wide screens); top-left on tablets and phones */
+#ny .brand{position:absolute;left:clamp(26px,4.5vw,96px);top:50%;translate:0 -50%;flex-direction:column;align-items:flex-start;gap:16px;max-width:230px;text-align:left}
+#ny .plate{width:clamp(96px,8.6vw,134px)}
+#ny .bn{font-size:clamp(26px,2.4vw,34px);line-height:1.15}
+#ny .bn small{margin-top:9px;font-size:clamp(11px,.95vw,13.5px);letter-spacing:.2em}
+@media (max-width:1199px),(max-aspect-ratio:1/1){
+#ny .brand{left:16px;top:max(14px,env(safe-area-inset-top));translate:none;flex-direction:row;align-items:center;gap:12px;max-width:calc(100% - 190px)}
+#ny .plate{width:clamp(62px,13vw,84px)}
+#ny .bn{font-size:clamp(20px,4.2vw,28px)}
+#ny .bn small{margin-top:5px;font-size:clamp(9.5px,1.9vw,12px);letter-spacing:.14em}
+}
+@media (max-width:420px){#ny .bn small{display:none}#ny .brand{max-width:calc(100% - 150px)}}
