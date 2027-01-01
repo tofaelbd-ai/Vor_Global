@@ -32,7 +32,7 @@ async function loadAll() {
 const chainOf = (staff, id) => { const o = []; let c = id === 'admin' ? null : (staff[id] || {}).sup, n = 0; while (c && n++ < 10) { o.push(c); c = c === 'admin' ? null : (staff[c] || {}).sup; } return o; };
 async function who(b, isAdmin, staff) {
   if (b.uid === 'admin') return isAdmin ? 'admin' : null;
-  if (!b.uid || !b.h || !staff[b.uid]) return null;
+  if (!b.uid || !b.h || !staff[b.uid] || staff[b.uid].active === false) return null;
   const c = await redis('HGET', 'vg', 'cred/' + b.uid);
   return c && JSON.parse(c).h === b.h ? b.uid : null;
 }
@@ -116,6 +116,59 @@ module.exports = async (req, res) => {
       } else if (Number.isInteger(b.target) && b.target >= 0 && b.target < Math.floor((n - 1) / 2)) d.appr.m[b.target] = who_;
       else return out(400, { error: 'Nothing to approve.' });
       await redis('HSET', 'vg', 'att/' + key, JSON.stringify(d)); return out(200, { ok: true });
+    }
+    if (b.op === 'hrself' || b.op === 'hrremark' || b.op === 'hrget' || b.op === 'hrset') { // private HR details (salary, reviews, remarks): kept in their own hash, never part of the public data feed
+      const { staff } = await loadAll(), uid = await who(b, isAdmin, staff);
+      if (!uid) return out(401, { error: 'Please sign in again.' });
+      const SELF = ['jd', 'dob', 'sal', 'lr', 'inc', 'nr', 'ad', 'ec', 'ecp', 'ach', 'plan'], LONG = ['ach', 'plan'];
+      const saveHR = async (id, o) => { await redis('HSET', 'vghr', id, JSON.stringify(o)); try { await redis('SET', 'bk:hr:latest', JSON.stringify(await redis('HGETALL', 'vghr'))); } catch (e) {} };
+      const readHR = async id => JSON.parse(await redis('HGET', 'vghr', id) || '{}');
+      if (b.op === 'hrself') { // a staff member keeps their own personal and salary details up to date
+        if (uid === 'admin') return out(403, { error: 'Not allowed.' });
+        const d = b.data && typeof b.data === 'object' ? b.data : null; if (!d) return out(400, { error: 'Invalid data.' });
+        const clean = {};
+        for (const k of SELF) if (k in d) {
+          const v = d[k];
+          if (k === 'sal' || k === 'inc') { if (v !== '' && !(typeof v === 'number' && isFinite(v) && v >= 0)) return out(400, { error: 'Salary and increment must be numbers.' }); clean[k] = v; }
+          else clean[k] = String(v == null ? '' : v).slice(0, LONG.includes(k) ? 5000 : 300);
+        }
+        await saveHR(uid, Object.assign(await readHR(uid), clean));
+        return out(200, {});
+      }
+      if (b.op === 'hrremark') { // a supervisor (or the admin) adds a permanent remark about a person in their team
+        const id = String(b.id || ''), tx = String(b.tx || '').trim().slice(0, 4000);
+        if (!id || !tx) return out(400, { error: 'Please write the remark.' });
+        if (!staff[id]) return out(404, { error: 'Staff member not found.' });
+        if (uid !== 'admin' && !chainOf(staff, id).includes(uid)) return out(403, { error: 'You can write remarks only for your own team.' });
+        const by = uid === 'admin' ? 'Admin' : staff[uid].name, old = await readHR(id), now = Date.now(), entry = { t: now, d: new Date(now + 6 * 3600e3).toISOString().slice(0, 10), by, tx };
+        old.rem = [...(old.rem || []), entry];
+        await saveHR(id, old);
+        return out(200, { entry });
+      }
+      if (b.op === 'hrset') {
+        if (uid !== 'admin') return out(403, { error: 'Only the Admin can do this.' });
+        const id = String(b.id || ''), d = b.data && typeof b.data === 'object' ? b.data : null;
+        if (!id || !d) return out(400, { error: 'Invalid data.' });
+        const KEYS = ['jd', 'dob', 'sal', 'lr', 'nr', 'ad', 'ec', 'ecp', 'nt', 'corr', 'rev', 'rem', 'inc'], clean = {};
+        for (const k of KEYS) if (k in d) clean[k] = d[k];
+        if (JSON.stringify(clean).length > 150000) return out(400, { error: 'Too much data.' });
+        await saveHR(id, Object.assign(await readHR(id), clean));
+        return out(200, {});
+      }
+      const hr = {}, a = await redis('HGETALL', 'vghr');
+      for (let i = 0; i < a.length; i += 2) { try { hr[a[i]] = JSON.parse(a[i + 1]); } catch (e) {} }
+      if (uid === 'admin') return out(200, { hr });
+      const res = {};
+      Object.keys(staff).forEach(i => { if (i !== uid && hr[i] && chainOf(staff, i).includes(uid)) { const r = Object.assign({}, hr[i]); delete r.sal; delete r.nt; delete r.inc; res[i] = r; } });
+      if (hr[uid]) { const r = {}; SELF.forEach(k => { if (k in hr[uid]) r[k] = hr[uid][k]; }); res[uid] = r; } // own details only: no notes, remarks or reviews
+      return out(200, { hr: res });
+    }
+    if (b.col === 'prof' && !isAdmin) { // a person may change only their own contact details, never the designation
+      const { staff } = await loadAll(), uid = await who(b, isAdmin, staff);
+      if (!uid || uid !== b.id || b.op === 'delete') return out(403, { error: 'You can edit only your own profile.' });
+      const src = b.data && typeof b.data === 'object' ? b.data : {}, clean = {};
+      for (const k of ['name', 'email', 'ph', 'pic', 'g']) if (k in src) clean[k] = String(src[k] == null ? '' : src[k]).slice(0, 400);
+      b.data = clean;
     }
     if (!OPEN.includes(b.col) && !(isAdmin && ADMIN.includes(b.col))) return out(403, { error: 'Only the Admin can do this.' });
     const f = b.col + '/' + b.id;

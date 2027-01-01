@@ -3,6 +3,7 @@
   var token = function () { try { return sessionStorage.getItem('vg_admin') || ''; } catch (e) { return ''; } };
   var rid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
   async function call(body, pw) {
+    if (body && body.uid === undefined) { try { body.uid = sessionStorage.getItem('vg_me') || ''; body.h = sessionStorage.getItem('vg_h') || ''; } catch (e) {} }
     var r = await fetch('/api/data', body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin': encodeURIComponent(pw || token()) }, body: JSON.stringify(body) } : { cache: 'no-store' });
     var j = await r.json().catch(function () { return {}; });
     var bar = document.getElementById('dberr');

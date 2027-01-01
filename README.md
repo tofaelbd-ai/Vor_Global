@@ -61,3 +61,10 @@ Every signed-in person (staff, supervisor, MD, Admin) has an **ATTENDANCE / MOVE
 - Archive (admin only): shown as an "Archive" page after Contact once the admin is signed in. Its files live in api/_files/ and are served only by /api/file to the signed-in admin. To add another archive item, add its file as a base64 module in api/_files/ and one entry in api/_files/manifest.js (ARCHIVE list).
 - User Guide: the "User Guide" button in the top menu appears only after a staff member or the admin signs in. Both the guide text and the PDF are private (api/_files/guide_html.js, guide.js) and are served only by /api/file. Rebuild the guide with `python3 _src/build_guide.py` (needs the Noto Sans Bengali fonts); the text lives in _src/guide_body.html.
 - To reuse next year, change the two dates in the small script inside index.html's head (search for "ny-on").
+
+## Team Portal: staff profiles and HR (v21, 1 January 2027)
+- **Staff** tab (Admin, MD, Supervisor): list with Active/Inactive filter; click a Staff ID or User Name for the full profile (staff information, correspondence, achievements and plan, supervisor remarks, performance activity, review history, pending tasks).
+- **My Profile**: each person keeps their own personal details, joining date, salary, review dates, achievements (12 months) and plan (6 months). Salary is visible only to the person and the Admin.
+- **Active / Inactive** replaces removing people: an inactive person cannot sign in, and their history stays.
+- HR data is stored in its own database hash (`vghr`) and is served only through authenticated API calls (`hrget`, `hrset`, `hrself`, `hrremark`); it is never part of the public data feed.
+- User Guide (Version 2.0, 01 January 2027) is updated inside `api/_files/` and opens from the **User Guide** button after sign-in.
