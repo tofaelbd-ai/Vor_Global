@@ -117,6 +117,17 @@ module.exports = async (req, res) => {
       else return out(400, { error: 'Nothing to approve.' });
       await redis('HSET', 'vg', 'att/' + key, JSON.stringify(d)); return out(200, { ok: true });
     }
+    if (b.op === 'golive') { // one-time go-live cleanup: removes ALL tasks, task notifications, attendance and movement. Staff, profiles, HR, website content stay untouched.
+      if (!isAdmin) return out(403, { error: 'Only the Admin can do this.' });
+      const keys = (await redis('HKEYS', 'vg')) || [], tk = keys.filter(k => k.startsWith('tasks/')), nk = keys.filter(k => k.startsWith('notes/')), ak = keys.filter(k => k.startsWith('att/'));
+      const counts = { tasks: tk.length, notes: nk.length, attendance: ak.length };
+      if (b.dry) return out(200, { counts });
+      if (String(b.confirm || '') !== 'GO LIVE') return out(400, { error: 'Confirmation text did not match.' });
+      const all = [...tk, ...nk, ...ak];
+      if (all.length) { const snap = {}; for (let i = 0; i < all.length; i += 200) { const part = all.slice(i, i + 200), vals = await redis('HMGET', 'vg', ...part); part.forEach((k, j) => { snap[k] = vals[j]; }); } await redis('SET', 'bk:prelive-' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12), JSON.stringify(snap), 'EX', 60 * 86400); }
+      for (let i = 0; i < all.length; i += 200) await redis('HDEL', 'vg', ...all.slice(i, i + 200));
+      return out(200, { removed: counts });
+    }
     if (b.op === 'hrself' || b.op === 'hrremark' || b.op === 'hrget' || b.op === 'hrset') { // private HR details (salary, reviews, remarks): kept in their own hash, never part of the public data feed
       const { staff } = await loadAll(), uid = await who(b, isAdmin, staff);
       if (!uid) return out(401, { error: 'Please sign in again.' });

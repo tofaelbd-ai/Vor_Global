@@ -67,4 +67,9 @@ Every signed-in person (staff, supervisor, MD, Admin) has an **ATTENDANCE / MOVE
 - **My Profile**: each person keeps their own personal details, joining date, salary, review dates, achievements (12 months) and plan (6 months). Salary is visible only to the person and the Admin.
 - **Active / Inactive** replaces removing people: an inactive person cannot sign in, and their history stays.
 - HR data is stored in its own database hash (`vghr`) and is served only through authenticated API calls (`hrget`, `hrset`, `hrself`, `hrremark`); it is never part of the public data feed.
-- User Guide (Version 2.0, 01 January 2027) is updated inside `api/_files/` and opens from the **User Guide** button after sign-in.
+- User Guide (Version 2.2, 02 January 2027) is updated inside `api/_files/` and opens from the **User Guide** button after sign-in.
+
+## v21.1 (2 January 2027)
+- After a task is assigned, a dialog offers **Send via WhatsApp / Send via Email / Copy message** for each assignee.
+- Admin **Go-live cleanup** (bottom of the Staff tab): removes all test tasks, notifications, attendance and movement after a count and a typed `GO LIVE` confirmation; a 60-day safety copy is kept.
+- After a task update (status, progress, remark), a dialog lets the staff member report the change by WhatsApp / Email / copy to the supervisor (or Admin); when a manager edits, the message goes to the assignee.
